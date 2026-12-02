@@ -34,6 +34,11 @@ final class InitialStockMovement extends CronJobClass
     const JOB_NAME = 'initial-stock-movements';
     const JOB_PERIOD = '99 years';
 
+    /**
+     * Ejecuta la creación de movimientos iniciales y guarda la salida del cron.
+     *
+     * @return void
+     */
     public static function run(): void
     {
         self::echo("\n\n* JOB: " . self::JOB_NAME . ' ...');

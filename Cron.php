@@ -26,8 +26,14 @@ use FacturaScripts\Plugins\StockAvanzado\CronJob\StockMinMax;
 use FacturaScripts\Plugins\StockAvanzado\CronJob\StockMovement;
 use FacturaScripts\Plugins\StockAvanzado\CronJob\StockValue;
 
+/** Registra las tareas periódicas del plugin: corrección de ids de producto, movimiento inicial, reconstrucción de movimientos, stock valorado y avisos de stock mínimo y máximo. */
 final class Cron extends CronClass
 {
+    /**
+     * Programa cada tarea sin solapamientos.
+     *
+     * @return void
+     */
     public function run(): void
     {
         // con este proceso rectificamos los IDs de productos que no estén bien enlazados con el ID producto de la variante

@@ -103,6 +103,12 @@ class StockMovementManager
         return true;
     }
 
+    /**
+     * Registra un mod de otro plugin que se ejecuta al final de cada reconstrucción.
+     *
+     * @param StockMovementModInterface $mod mod a registrar.
+     * @return void
+     */
     public static function addMod(StockMovementModInterface $mod): void
     {
         static::$mods[] = $mod;
@@ -306,6 +312,12 @@ class StockMovementManager
         return $last;
     }
 
+    /**
+     * Establece el producto con el que trabaja la reconstrucción, o null para todos.
+     *
+     * @param int|null $idproducto producto.
+     * @return void
+     */
     public static function setIdProducto(?int $idproducto): void
     {
         static::$idproducto = $idproducto;
@@ -328,6 +340,13 @@ class StockMovementManager
         }
     }
 
+    /**
+     * Recalcula y guarda los saldos de todos los movimientos de un almacén y una referencia.
+     *
+     * @param string $codalmacen almacén.
+     * @param string $referencia referencia.
+     * @return void
+     */
     public static function updateReferenceSaldos(string $codalmacen, string $referencia): void
     {
         $where = [
@@ -380,6 +399,11 @@ class StockMovementManager
         static::$cacheTransAsParent = [];
     }
 
+    /**
+     * Borra los movimientos del producto actual, o todos si no hay producto.
+     *
+     * @return bool
+     */
     protected static function deleteMovements(): bool
     {
         $db = new DataBase();
@@ -392,6 +416,14 @@ class StockMovementManager
         return $db->exec($sql);
     }
 
+    /**
+     * Busca el movimiento de un documento para un almacén y una referencia; devuelve uno vacío si no existe.
+     *
+     * @param string $codalmacen almacén.
+     * @param mixed $doc documento o conteo de origen.
+     * @param string $referencia referencia.
+     * @return MovimientoStock
+     */
     protected static function findMovement(string $codalmacen, $doc, string $referencia): MovimientoStock
     {
         $movement = new MovimientoStock();
@@ -534,6 +566,12 @@ class StockMovementManager
         return array_values($movements);
     }
 
+    /**
+     * Cantidad pendiente de servir de la línea, con el signo de su efecto en el stock; 0 si no mueve stock.
+     *
+     * @param BusinessDocumentLine $line línea del documento.
+     * @return float
+     */
     protected static function getCurrentBusinessDocumentLineQuantity(BusinessDocumentLine $line): float
     {
         return in_array($line->actualizastock, [-1, 1], true) ?
@@ -541,6 +579,12 @@ class StockMovementManager
             0.0;
     }
 
+    /**
+     * Prioridad de un tipo de documento para ordenar movimientos con la misma fecha y hora (albarán, transferencia, conteo, factura).
+     *
+     * @param string $docmodel nombre del modelo del documento.
+     * @return int
+     */
     protected static function getMovementSortPriority(string $docmodel): int
     {
         switch ($docmodel) {
@@ -562,11 +606,24 @@ class StockMovementManager
         return 50;
     }
 
+    /**
+     * Cantidad de una transformación albarán a factura con el signo del stock (venta resta, compra suma).
+     *
+     * @param DocTransformation $transformation transformación.
+     * @return float
+     */
     protected static function getSignedTransformationQuantity(DocTransformation $transformation): float
     {
         return static::getTransformationStockMode($transformation) * (float)$transformation->cantidad;
     }
 
+    /**
+     * Devuelve la transformación (albarán a factura) de la que viene una línea hija, o null.
+     *
+     * @param TransformerDocument $doc documento de la línea.
+     * @param BusinessDocumentLine $line línea hija.
+     * @return DocTransformation|null
+     */
     protected static function getTransformationFromChildLine(TransformerDocument $doc, BusinessDocumentLine $line): ?DocTransformation
     {
         $key = static::preloadDocTransformations($doc->modelClassName(), $doc->id());
@@ -574,6 +631,12 @@ class StockMovementManager
         return $transformation && static::isSupportedStockTransformation($transformation) ? $transformation : null;
     }
 
+    /**
+     * Signo con el que una transformación afecta al stock: -1 factura de cliente, 1 de proveedor, 0 otros.
+     *
+     * @param DocTransformation $transformation transformación.
+     * @return int
+     */
     protected static function getTransformationStockMode(DocTransformation $transformation): int
     {
         switch ($transformation->model2) {
@@ -632,6 +695,12 @@ class StockMovementManager
         }));
     }
 
+    /**
+     * Indica si la transformación es albarán a factura del mismo tipo (cliente o proveedor).
+     *
+     * @param DocTransformation $transformation transformación.
+     * @return bool
+     */
     protected static function isSupportedStockTransformation(DocTransformation $transformation): bool
     {
         return ($transformation->model1 === 'AlbaranCliente' && $transformation->model2 === 'FacturaCliente') ||
@@ -661,11 +730,30 @@ class StockMovementManager
         return $docs;
     }
 
+    /**
+     * Clave única de un movimiento: modelo, id de documento, almacén y referencia.
+     *
+     * @param mixed $doc documento de origen.
+     * @param string $codalmacen almacén.
+     * @param string $referencia referencia.
+     * @return string
+     */
     protected static function movementKey($doc, string $codalmacen, string $referencia): string
     {
         return $doc->modelClassName() . '|' . $doc->id() . '|' . $codalmacen . '|' . $referencia;
     }
 
+    /**
+     * Crea un movimiento nuevo, sin guardar, con cantidad y saldo a cero.
+     *
+     * @param int|null $idproducto producto.
+     * @param mixed $doc documento, transferencia o conteo de origen.
+     * @param string $codalmacen almacén.
+     * @param string $referencia referencia.
+     * @param string $fecha fecha del movimiento.
+     * @param string $hora hora del movimiento.
+     * @return MovimientoStock
+     */
     protected static function newMovement(?int $idproducto, $doc, string $codalmacen, string $referencia, string $fecha, string $hora): MovimientoStock
     {
         $movement = new MovimientoStock();

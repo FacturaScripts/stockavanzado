@@ -26,6 +26,11 @@ use Closure;
  */
 class Stock
 {
+    /**
+     * Borra la fecha de aviso de mínimo o máximo cuando la cantidad vuelve al rango permitido.
+     *
+     * @return Closure
+     */
     public function saveBefore(): Closure
     {
         return function () {

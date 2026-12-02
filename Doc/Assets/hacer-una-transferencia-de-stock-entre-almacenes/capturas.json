@@ -1,0 +1,127 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "E-4171": "Almacén Central",
+      "Tranferencias": "Transferencias"
+    },
+    "keep": [
+      "ALG2",
+      "MF Pruebas",
+      "Almacén MF Pruebas"
+    ]
+  },
+  "hide": [
+    "select[name=\"idempresa\"]",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/hacer-una-transferencia-de-stock-entre-almacenes",
+  "captures": [
+    {
+      "name": "01-transferencias",
+      "url": "ListAlmacen?activetab=ListTransferenciaStock",
+      "highlight": [
+        {
+          "target": "a[href=\"#ListTransferenciaStock\"]",
+          "label": "1"
+        },
+        {
+          "target": "text=Nuevo",
+          "label": "2"
+        }
+      ],
+      "clip": [
+        "a[href=\"#ListAlmacen\"]",
+        "tbody tr"
+      ],
+      "margin": 16
+    },
+    {
+      "name": "02-nueva-transferencia",
+      "url": "EditTransferenciaStock",
+      "highlight": [
+        {
+          "target": "select[name=\"codalmacenorigen\"]",
+          "label": "1"
+        },
+        {
+          "target": "select[name=\"codalmacendestino\"]",
+          "label": "2"
+        },
+        {
+          "target": "text=Guardar",
+          "label": "3"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "text=Guardar"
+      ],
+      "margin": 24
+    },
+    {
+      "name": "03-lineas-de-la-transferencia",
+      "url": "EditTransferenciaStock?code=21",
+      "highlight": [
+        {
+          "target": "#addLineBarras",
+          "label": "1"
+        },
+        {
+          "target": "#addLineReferencia",
+          "label": "2"
+        },
+        {
+          "target": "text=Precargar",
+          "label": "3"
+        },
+        {
+          "target": "text=Transferir stock",
+          "label": "4"
+        }
+      ],
+      "clip": [
+        "text=Añade líneas a este listado",
+        "text=Transferir stock",
+        "#lineaCantidad25"
+      ],
+      "margin": 16
+    },
+    {
+      "name": "04-precargar-productos",
+      "url": "EditTransferenciaStock?code=21",
+      "steps": [
+        {
+          "click": "text=Precargar"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#preloadFamily",
+          "label": "1"
+        },
+        {
+          "target": "#preloadRadios1",
+          "label": "2"
+        },
+        {
+          "target": "#preloadRadios2",
+          "label": "3"
+        }
+      ],
+      "clip": [
+        ".modal.show .modal-content"
+      ],
+      "margin": 24
+    }
+  ]
+}

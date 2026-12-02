@@ -30,6 +30,11 @@ final class StockMinMax extends CronJobClass
 {
     public const JOB_NAME = 'stock-min-max';
 
+    /**
+     * Ejecuta el aviso de stock mínimo y máximo y guarda la salida del cron.
+     *
+     * @return void
+     */
     public static function run(): void
     {
         self::echo("\n\n* JOB: " . self::JOB_NAME . ' ...');

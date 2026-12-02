@@ -32,6 +32,11 @@ final class StockMovement extends CronJobClass
     const JOB_NAME = 'movements-rebuild';
     const JOB_PERIOD = '99 years';
 
+    /**
+     * Encola la reconstrucción de todos los movimientos de stock, salvo que ya haya una en curso.
+     *
+     * @return void
+     */
     public static function run(): void
     {
         self::echo("\n\n* JOB: " . self::JOB_NAME . ' ...');

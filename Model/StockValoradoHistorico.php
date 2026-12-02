@@ -49,6 +49,11 @@ class StockValoradoHistorico extends ModelClass
     /** @var float */
     public $total_precio;
 
+    /**
+     * Valores por defecto: totales a cero y fecha de creación de hoy.
+     *
+     * @return void
+     */
     public function clear(): void
     {
         parent::clear();
@@ -57,6 +62,11 @@ class StockValoradoHistorico extends ModelClass
         $this->creation_date = Tools::Date();
     }
 
+    /**
+     * Carga la tabla de almacenes antes de crear la del histórico.
+     *
+     * @return string
+     */
     public function install(): string
     {
         // dependencias
@@ -65,6 +75,11 @@ class StockValoradoHistorico extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'stock_valorado_historico';

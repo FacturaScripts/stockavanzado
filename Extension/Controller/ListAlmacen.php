@@ -32,6 +32,11 @@ use FacturaScripts\Core\Where;
  */
 class ListAlmacen
 {
+    /**
+     * Añade al listado de almacenes las pestañas de movimientos, transferencias y conteos.
+     *
+     * @return Closure
+     */
     protected function createViews(): Closure
     {
         return function () {
@@ -41,6 +46,11 @@ class ListAlmacen
         };
     }
 
+    /**
+     * Pestaña de conteos con filtros de periodo, estado, almacén y usuario.
+     *
+     * @return Closure
+     */
     protected function createViewsCounting(): Closure
     {
         return function ($viewName = 'ListConteoStock') {
@@ -64,6 +74,11 @@ class ListAlmacen
         };
     }
 
+    /**
+     * Pestaña de movimientos con filtros de periodo, cantidad y almacén.
+     *
+     * @return Closure
+     */
     protected function createViewsMovements(): Closure
     {
         return function ($viewName = 'ListMovimientoStock') {
@@ -85,6 +100,11 @@ class ListAlmacen
         };
     }
 
+    /**
+     * Pestaña de transferencias con filtros de periodo, estado, usuario y almacenes.
+     *
+     * @return Closure
+     */
     protected function createViewsTransfers(): Closure
     {
         return function ($viewName = 'ListTransferenciaStock') {

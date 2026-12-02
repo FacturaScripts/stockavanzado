@@ -19,7 +19,18 @@
 
 namespace FacturaScripts\Plugins\StockAvanzado\Contract;
 
+/**
+ * Contrato para los mods de otros plugins que generan movimientos de stock propios.
+ * Se registran con StockMovementManager::addMod() y se ejecutan al final de cada reconstrucción.
+ */
 interface StockMovementModInterface
 {
+    /**
+     * Genera los movimientos de stock propios del mod.
+     * Los movimientos se guardan sin saldo: el rebuild recalcula después los saldos del producto.
+     *
+     * @param int|null $idproducto producto que se reconstruye, o null si es una reconstrucción de todos.
+     * @return void
+     */
     public function run(?int $idproducto = null): void;
 }

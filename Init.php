@@ -42,11 +42,17 @@ use FacturaScripts\Dinamic\Model\TransferenciaStock;
  */
 class Init extends InitClass
 {
+    /** Código y descripción del rol que da acceso a los controladores del plugin. */
     const ROLE_NAME = 'StockAvanzado';
 
     /** @var DataBase */
     private $db;
 
+    /**
+     * Registra las extensiones, las rutas de la API y los workers de reconstrucción de movimientos.
+     *
+     * @return void
+     */
     public function init(): void
     {
         // extensiones
@@ -75,10 +81,20 @@ class Init extends InitClass
         WorkQueue::addWorker('RebuildStockMovements', 'Model.Producto.updateStockMovements');
     }
 
+    /**
+     * No hace nada al desinstalar: los datos se conservan.
+     *
+     * @return void
+     */
     public function uninstall(): void
     {
     }
 
+    /**
+     * Crea las tablas, el rol, las notificaciones y migra los datos antiguos al instalar o actualizar.
+     *
+     * @return void
+     */
     public function update(): void
     {
         $this->unlinkUsers();
@@ -94,6 +110,11 @@ class Init extends InitClass
         $this->migrateData();
     }
 
+    /**
+     * Crea el rol del plugin y sus permisos sobre los controladores propios, en una transacción.
+     *
+     * @return void
+     */
     private function createRoleForPlugin(): void
     {
         // force table checks for Role and RoleAccess
@@ -143,6 +164,11 @@ class Init extends InitClass
         $this->db()->commit();
     }
 
+    /**
+     * Devuelve la conexión a la base de datos, creándola la primera vez.
+     *
+     * @return DataBase
+     */
     protected function db(): DataBase
     {
         if ($this->db === null) {
@@ -187,6 +213,11 @@ class Init extends InitClass
         $this->db()->exec('DROP TABLE transferenciasstock;');
     }
 
+    /**
+     * Quita el nick de conteos y transferencias cuyo usuario ya no existe.
+     *
+     * @return void
+     */
     private function unlinkUsers(): void
     {
         $tables = ['stocks_conteos', 'stocks_lineasconteos', 'stocks_transferencias'];
@@ -202,6 +233,11 @@ class Init extends InitClass
         }
     }
 
+    /**
+     * Crea las notificaciones de correo de stock mínimo y máximo si no existen.
+     *
+     * @return void
+     */
     private function updateEmailNotifications(): void
     {
         $notificationMax = new EmailNotification();

@@ -1,0 +1,257 @@
+{
+    "User": {
+        "ver-movimientos-de-stock-de-un-producto.md": {
+            "title": "Cómo ver los movimientos de stock de un producto",
+            "title_short": "Ver movimientos de stock",
+            "permalink": "como-ver-los-movimientos-de-stock-de-un-producto",
+            "ordernum": 10,
+            "imageurl": "Doc/Assets/ver-movimientos-de-stock-de-un-producto/02-pestana-movimientos-del-producto.png",
+            "icon": "fa-solid fa-truck-loading",
+            "color": "info",
+            "keywords": "movimientos stock, stock, producto, almacén, StockAvanzado, albaranes, facturas, compras, ventas, referencia",
+            "controllers": "EditProducto,EditAlmacen,ListAlmacen",
+            "visibility": true,
+            "idpublication": 1097,
+            "assets": {
+                "Assets/ver-movimientos-de-stock-de-un-producto/01-menu-almacen-productos.png": {
+                    "url": "/MyFiles/2026/12/9195_forja_ewet5mjrwi_01_menu_almacen_productos.png?myft=63608fe2f77b6daaeea0ea99580d741c9547e391a516830bcea3036a05fce9bb",
+                    "sha256": "af1e97b07b933ec4aa033d4be5543780384640c73ce97ec18d7b758541126c35"
+                },
+                "Assets/ver-movimientos-de-stock-de-un-producto/02-pestana-movimientos-del-producto.png": {
+                    "url": "/MyFiles/2026/12/9196_forja_akbpcik9ei_02_pestana_movimientos_del_producto.png?myft=e640bd3bd001a0549b6eb1848d63c707c8e5dfe17f430bc5201cae0919d28c50",
+                    "sha256": "81a52e745ae5c2a4e06af5315ca188d765e49b993ba66f75336f327faca04624"
+                },
+                "Assets/ver-movimientos-de-stock-de-un-producto/03-filtros-de-movimientos.png": {
+                    "url": "/MyFiles/2026/12/9197_forja_wcjxlgfaof_03_filtros_de_movimientos.png?myft=7fdc7056db7ff76406bf36bdb932468963314f7313a8367a40042e2f259d6882",
+                    "sha256": "1456bcaa9c33f6cb9581c56b354c0f74797e191024a11dfbec54a327a73cea7c"
+                },
+                "Assets/ver-movimientos-de-stock-de-un-producto/04-movimientos-del-almacen.png": {
+                    "url": "/MyFiles/2026/12/9198_forja_32mrlgqkig_04_movimientos_del_almacen.png?myft=b5c8dcbf54a724bdd680ea70631b7136c1548a71baef12b14a8e590def7da363",
+                    "sha256": "fbe5f02b6d2ba5a7808c3eac4f148c878f85d4aada6bdccb17045f147a587b2f"
+                }
+            }
+        },
+        "reconstruir-movimientos-de-stock.md": {
+            "title": "Cómo reconstruir los movimientos de stock",
+            "title_short": "Reconstruir movimientos de stock",
+            "permalink": "como-reconstruir-los-movimientos-de-stock",
+            "parent": "ver-movimientos-de-stock-de-un-producto.md",
+            "ordernum": 20,
+            "imageurl": "Doc/Assets/reconstruir-movimientos-de-stock/02-botones-reconstruir.png",
+            "icon": "fa-solid fa-repeat",
+            "color": "warning",
+            "keywords": "reconstruir movimientos stock, descuadre stock, regenerar stock, movements-rebuild, cuadrar stock",
+            "controllers": "EditProducto,ListProducto",
+            "visibility": true,
+            "idpublication": 3332,
+            "assets": {
+                "Assets/reconstruir-movimientos-de-stock/01-trabajo-movements-rebuild.png": {
+                    "url": "/MyFiles/2026/12/9199_forja_iqpustgvlg_01_trabajo_movements_rebuild.png?myft=0100aa6cafe9c8f6b570a04de905783d2ae3f940616a40f964a747f571dbd2f3",
+                    "sha256": "fde3c9deabac83a325a0604fce78857445948f59110b5e67a3a3e85ff5d5e022"
+                },
+                "Assets/reconstruir-movimientos-de-stock/02-botones-reconstruir.png": {
+                    "url": "/MyFiles/2026/12/9200_forja_oqmwfa1nxr_02_botones_reconstruir.png?myft=0bf78e566a56d6ef8fd83e6e66da493c239128b59691273797b399159039e8ee",
+                    "sha256": "d90515e1405c0b63d6eaef56c23271c1eb5e099d6ca4334e3576b48b2e260450"
+                },
+                "Assets/reconstruir-movimientos-de-stock/03-ajuste-reconstruir-stock.png": {
+                    "url": "/MyFiles/2026/12/9201_forja_nqotaxyycl_03_ajuste_reconstruir_stock.png?myft=eb5761615d58c3b4c6077e2e87e4bb84a1f08579423e83ad6e4a457acc8ee729",
+                    "sha256": "04807ff9410b34a04c5cbfda31ef15a3cc18d1e789aac9c9e7ed5b6d9148544c"
+                }
+            }
+        },
+        "corregir-el-stock-de-un-producto.md": {
+            "title": "Cómo corregir el stock de un producto",
+            "title_short": "Corregir el stock de un producto",
+            "permalink": "como-corregir-el-stock-de-un-producto",
+            "ordernum": 30,
+            "imageurl": "Doc/Assets/corregir-el-stock-de-un-producto/02-nueva-cantidad-y-motivo.png",
+            "icon": "fa-solid fa-pen",
+            "color": "warning",
+            "keywords": "corregir stock, nueva cantidad, cambiar stock, ajustar stock, regularizar stock, producto",
+            "controllers": "EditProducto",
+            "visibility": true,
+            "idpublication": 5178,
+            "assets": {
+                "Assets/corregir-el-stock-de-un-producto/01-boton-nueva-cantidad.png": {
+                    "url": "/MyFiles/2026/12/9192_forja_d87okmfjic_01_boton_nueva_cantidad.png?myft=a25cf94ec82078e07828afef4ab6d7f002cb96d5ca8c235404a0e9b08c510d0e",
+                    "sha256": "52a1148e113773157744be5cc1ebbec79c2658aea9d8061ccc459b34fbe89098"
+                },
+                "Assets/corregir-el-stock-de-un-producto/02-nueva-cantidad-y-motivo.png": {
+                    "url": "/MyFiles/2026/12/9193_forja_p2uxrjdmnk_02_nueva_cantidad_y_motivo.png?myft=557afebe00fb12fe7173ced08ac8c6a0b6a969ad3c29455b88f10018b6af444a",
+                    "sha256": "c251e9ffd497cf3599197b5a4396d82d7c2f761e24a8a4ed0e9d8cad5e379e75"
+                }
+            }
+        },
+        "hacer-inventario-del-almacen.md": {
+            "title": "Cómo hacer inventario del almacén",
+            "title_short": "Hacer inventario del almacén",
+            "permalink": "como-hacer-inventario-del-almacen",
+            "ordernum": 40,
+            "imageurl": "Doc/Assets/hacer-inventario-del-almacen/03-anadir-productos.png",
+            "icon": "fa-solid fa-scroll",
+            "color": "success",
+            "keywords": "inventario, conteo de stock, conteos, almacén, precargar productos, actualizar stock",
+            "controllers": "EditAlmacen,EditConteoStock,ListAlmacen",
+            "visibility": true,
+            "idpublication": 1091,
+            "assets": {
+                "Assets/hacer-inventario-del-almacen/01-conteos-del-almacen.png": {
+                    "url": "/MyFiles/2026/12/9202_forja_dojnfopj3o_01_conteos_del_almacen.png?myft=9c9679a9a6c4a80ac6e7fde1612405d197acdab6c6ec3f079b0c45c8ecee3aed",
+                    "sha256": "9b5191317deb38ca1024236521cd026fca5955eb0b0e48f072704391042bf453"
+                },
+                "Assets/hacer-inventario-del-almacen/02-nuevo-conteo.png": {
+                    "url": "/MyFiles/2026/12/9203_forja_r7uxn8ld4l_02_nuevo_conteo.png?myft=ba04580ff00e4a0afdc047c8545a826321bfcef6d6bff319655c14484481435c",
+                    "sha256": "b4da9ad6b1dd2105deaf1dfc07718b5c4257cf77e05cf20c9498338b9214c5d7"
+                },
+                "Assets/hacer-inventario-del-almacen/03-anadir-productos.png": {
+                    "url": "/MyFiles/2026/12/9204_forja_p6zmerip3n_03_anadir_productos.png?myft=4f48f18bdbd78577418f867c0c67baf7c098ca3fe72531560cf53f3c4a44d20f",
+                    "sha256": "4789753d89fd04a5ab93ecdae232b67f09b0c4aa7d191099462b2fbde08c6d30"
+                },
+                "Assets/hacer-inventario-del-almacen/04-precargar-productos.png": {
+                    "url": "/MyFiles/2026/12/9205_forja_1fobxvbcmv_04_precargar_productos.png?myft=55547e01c23652ac3498503fca7bfce283c2a7c495ac3d9e8adf41c75156f603",
+                    "sha256": "8e28157dc90a8ae69eb3518f1f6228585cb6df64ef1cd100190f37a6767ae060"
+                },
+                "Assets/hacer-inventario-del-almacen/05-actualizar-stock.png": {
+                    "url": "/MyFiles/2026/12/9206_forja_nobliq0kcw_05_actualizar_stock.png?myft=77717238f8b63277fce908de540bcbdc9d710e09746bae7a268629078ca6947d",
+                    "sha256": "7186b34e425fa97cd898581cde2ebcf18f16a86b811fe57ef97a9fa2a810a415"
+                }
+            }
+        },
+        "hacer-un-inventario-valorado.md": {
+            "title": "Cómo hacer un inventario valorado",
+            "title_short": "Hacer inventario valorado",
+            "permalink": "como-hacer-un-inventario-valorado",
+            "ordernum": 50,
+            "imageurl": "Doc/Assets/hacer-un-inventario-valorado/01-historico-stock-valorado.png",
+            "icon": "fa-solid fa-chart-line",
+            "color": "info",
+            "keywords": "inventario valorado, stock valorado, histórico, coste total, precio total, almacén",
+            "controllers": "EditAlmacen",
+            "visibility": true,
+            "idpublication": 1618,
+            "assets": {
+                "Assets/hacer-un-inventario-valorado/01-historico-stock-valorado.png": {
+                    "url": "/MyFiles/2026/12/9207_forja_gixjiapwrd_01_historico_stock_valorado.png?myft=4d02f0d9fc6f08ec64b35960a3f4afe5f52c970b28133af91d96fcd6469dd8ab",
+                    "sha256": "2a26d586458afc5565c2f78fa23d8e3e04336ad1021471769684d1aa29197d92"
+                }
+            }
+        },
+        "hacer-una-transferencia-de-stock-entre-almacenes.md": {
+            "title": "Cómo hacer una transferencia de stock entre almacenes",
+            "title_short": "Transferencia entre almacenes",
+            "permalink": "como-hacer-una-transferencia-de-stock-entre-almacenes",
+            "ordernum": 60,
+            "imageurl": "Doc/Assets/hacer-una-transferencia-de-stock-entre-almacenes/03-lineas-de-la-transferencia.png",
+            "icon": "fa-solid fa-exchange-alt",
+            "color": "primary",
+            "keywords": "transferencia de stock, transferir stock, mover stock, almacén origen, almacén destino",
+            "controllers": "ListAlmacen,EditTransferenciaStock",
+            "visibility": true,
+            "idpublication": 1090,
+            "assets": {
+                "Assets/hacer-una-transferencia-de-stock-entre-almacenes/01-transferencias.png": {
+                    "url": "/MyFiles/2026/12/9208_forja_jcmpji6ztl_01_transferencias.png?myft=8d6929c2afafde1d73add201b965710e22b2b700cf0f52d37dd67a909d548da5",
+                    "sha256": "3ace4196d1687c79dd01e0ca26486928157acb2e92c1d6bd4489545293ae3053"
+                },
+                "Assets/hacer-una-transferencia-de-stock-entre-almacenes/02-nueva-transferencia.png": {
+                    "url": "/MyFiles/2026/12/9209_forja_fdk6fnkmuh_02_nueva_transferencia.png?myft=0c6b2f40f0f2d42cb0a9fc68670e97ed55dd7a4d312c3489c532a80ff04552f6",
+                    "sha256": "9855ad5c6a2287c485ad858baf7fc4e2ce3534b39f70676d90574843aa76da60"
+                },
+                "Assets/hacer-una-transferencia-de-stock-entre-almacenes/03-lineas-de-la-transferencia.png": {
+                    "url": "/MyFiles/2026/12/9210_forja_ynn1g8hpi8_03_lineas_de_la_transferencia.png?myft=64a7ada6139c7ae05aca7e72e5c1a7116fc0e492d8dfdd2c4c528a5de65d57b5",
+                    "sha256": "e9a06f43bd38949adeffead99e065da6e1bfc2e7523abf20dcbfed6ee006f80f"
+                },
+                "Assets/hacer-una-transferencia-de-stock-entre-almacenes/04-precargar-productos.png": {
+                    "url": "/MyFiles/2026/12/9211_forja_acm6zkfdst_04_precargar_productos.png?myft=29ad5a59c9dae0f8131c85e84b572ef22bb20301e1b46c487b0f42c8b60f9fdd",
+                    "sha256": "24fa446f75643750a738d2c84668108952956c1355ec9a3e1d13e61ad3081bf9"
+                }
+            }
+        },
+        "usar-el-informe-de-stock.md": {
+            "title": "Cómo usar el informe de stock",
+            "title_short": "Cómo usar el informe de stock",
+            "permalink": "como-usar-el-informe-de-stock",
+            "ordernum": 70,
+            "imageurl": "Doc/Assets/usar-el-informe-de-stock/01-pestanas-del-informe.png",
+            "icon": "fa-solid fa-dolly",
+            "color": "info",
+            "keywords": "informe de stock, report stock, stock valorado, bajo mínimos, existencias almacén, movimientos, transferencias, conteos",
+            "controllers": "ReportStock",
+            "visibility": true,
+            "idpublication": 3333,
+            "assets": {
+                "Assets/usar-el-informe-de-stock/01-pestanas-del-informe.png": {
+                    "url": "/MyFiles/2026/12/9212_forja_me5mzkmish_01_pestanas_del_informe.png?myft=37213a9349489c35254b906ba3dfc8a64a40c29519dcbf50b3f17895bc945d48",
+                    "sha256": "d3cf27c4ff40c80507b320600f375a62aef4c0723f117d2a9e281ad411d12e4f"
+                },
+                "Assets/usar-el-informe-de-stock/02-filtros-de-stock.png": {
+                    "url": "/MyFiles/2026/12/9213_forja_vaes5cjlfr_02_filtros_de_stock.png?myft=f0581feef7748fd8fdeccd70e64b43a50cff9ecfc46f8c799216e15eaef67846",
+                    "sha256": "ec952dd8836de269f4216ed9b9eaa1e06212fc84d6446b3b6d4208782ab6c655"
+                }
+            }
+        },
+        "avisos-de-stock-minimo-y-maximo.md": {
+            "title": "Avisos de stock mínimo y máximo",
+            "title_short": "Avisos de stock mínimo y máximo",
+            "permalink": "avisos-de-stock-minimo-y-maximo",
+            "ordernum": 80,
+            "imageurl": "Doc/Assets/avisos-de-stock-minimo-y-maximo/01-stock-minimo-y-maximo.png",
+            "icon": "fa-solid fa-bell",
+            "color": "warning",
+            "keywords": "stock mínimo, stock máximo, aviso de stock, notificación email, bajo mínimos, reposición",
+            "controllers": "EditProducto",
+            "visibility": true,
+            "idpublication": 5179,
+            "assets": {
+                "Assets/avisos-de-stock-minimo-y-maximo/01-stock-minimo-y-maximo.png": {
+                    "url": "/MyFiles/2026/12/9194_forja_6h2yvgdx9s_01_stock_minimo_y_maximo.png?myft=d60483e7a9195eacb3bcb4beca5fe2685f395d5aca88acfd0f4438614be505c1",
+                    "sha256": "62dcdbec25cbedc7da3d0cafc272185fe72b642b4a60135a46b7da99590e3a96"
+                }
+            }
+        },
+        "trabajos-programados-de-stock-avanzado.md": {
+            "title": "Trabajos programados de Stock Avanzado (cron)",
+            "title_short": "Trabajos programados de Stock Avanzado (cron)",
+            "permalink": "trabajos-programados-de-stock-avanzado-cron",
+            "ordernum": 90,
+            "imageurl": "Doc/Assets/trabajos-programados-de-stock-avanzado/01-crons-del-plugin.png",
+            "icon": "fa-solid fa-clock",
+            "color": "secondary",
+            "keywords": "cron, trabajos programados, fixed-id-product, initial-stock-movements, movements-rebuild, stock-value, stock-min-max",
+            "controllers": "ListLogMessage",
+            "visibility": true,
+            "idpublication": 5005,
+            "assets": {
+                "Assets/trabajos-programados-de-stock-avanzado/01-crons-del-plugin.png": {
+                    "url": "/MyFiles/2026/12/9214_forja_p8awhb2hqm_01_crons_del_plugin.png?myft=ac3c3509b459d1316b8a6acdf6e91252b7b552a29dc649f83dd830d31ccb2703",
+                    "sha256": "875ad14f790fb606c205fc562895bb0908658e6e6c5e3fb0da9dbc24bb3fbd85"
+                }
+            }
+        }
+    },
+    "Dev": {
+        "api-ejecutar-conteos-y-transferencias-de-stock.md": {
+            "title": "API: ejecutar conteos y transferencias de stock",
+            "title_short": "API: ejecutar conteos y transferencias de stock",
+            "permalink": "api-ejecutar-conteos-y-transferencias-de-stock",
+            "ordernum": 10,
+            "icon": "fa-solid fa-plug",
+            "color": "dark",
+            "keywords": "api stockavanzado, counting-execute, transfer-execute, ejecutar conteo api, transferencia stock api, endpoint stock",
+            "controllers": "ApiCountingExecute,ApiTransferExecute",
+            "visibility": true,
+            "idpublication": 3334
+        },
+        "generar-movimientos-de-stock-desde-otro-plugin.md": {
+            "title": "Generar movimientos de stock propios desde otro plugin",
+            "title_short": "Movimientos de stock desde otro plugin",
+            "permalink": "generar-movimientos-de-stock-desde-otro-plugin",
+            "ordernum": 20,
+            "icon": "fa-solid fa-code",
+            "color": "dark",
+            "keywords": "mod, StockMovementModInterface, addMod, queueProductRebuild, movimientos de stock, rebuild, extender stockavanzado",
+            "visibility": true,
+            "idpublication": 5180
+        }
+    }
+}

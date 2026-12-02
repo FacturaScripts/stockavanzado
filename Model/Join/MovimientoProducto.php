@@ -27,12 +27,22 @@ use FacturaScripts\Dinamic\Model\Producto;
  */
 class MovimientoProducto extends JoinModel
 {
+    /**
+     * Establece Producto como modelo maestro.
+     *
+     * @param array $data datos iniciales.
+     */
     public function __construct($data = [])
     {
         parent::__construct($data);
         $this->setMasterModel(new Producto());
     }
 
+    /**
+     * Campos de la consulta.
+     *
+     * @return array
+     */
     protected function getFields(): array
     {
         return [
@@ -43,11 +53,21 @@ class MovimientoProducto extends JoinModel
         ];
     }
 
+    /**
+     * Campo por el que se agrupa.
+     *
+     * @return string
+     */
     protected function getGroupFields(): string
     {
         return 'sm.referencia';
     }
 
+    /**
+     * Tablas y uniones de la consulta.
+     *
+     * @return string
+     */
     protected function getSQLFrom(): string
     {
         return 'stocks_movimientos as sm'
@@ -55,6 +75,11 @@ class MovimientoProducto extends JoinModel
             . ' LEFT JOIN productos as p ON p.idproducto = v.idproducto';
     }
 
+    /**
+     * Tablas implicadas, para comprobar que existen.
+     *
+     * @return array
+     */
     protected function getTables(): array
     {
         return ['productos', 'stocks_movimientos', 'variantes'];

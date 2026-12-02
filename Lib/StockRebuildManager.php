@@ -41,6 +41,14 @@ class StockRebuildManager
     /** @var int|null */
     protected static $idproducto = null;
 
+    /**
+     * Recalcula el stock (cantidad, pendiente de recibir y reservado) desde los movimientos y las líneas pendientes.
+     *
+     * @param int|null $idproducto limita a un producto, o null para todos.
+     * @param array $messages mensajes de salida.
+     * @param bool $cron si es true no se muestran los mensajes en el log.
+     * @return void
+     */
     public static function rebuild(?int $idproducto = null, array &$messages = [], bool $cron = false): void
     {
         if (false === static::db()->tableExists('stocks_movimientos')) {
@@ -133,6 +141,11 @@ class StockRebuildManager
         }
     }
 
+    /**
+     * Pone a cero los stocks, el stock físico de variantes y de productos antes de recalcular.
+     *
+     * @return void
+     */
     protected static function clear(): void
     {
         if (false === static::db()->tableExists('stocks')) {
@@ -153,6 +166,12 @@ class StockRebuildManager
         static::db()->exec($sqlProducto);
     }
 
+    /**
+     * Calcula los datos de stock de un almacén: cantidad del último movimiento, pendiente de recibir y reservado.
+     *
+     * @param string $codalmacen almacén.
+     * @return array
+     */
     protected static function calculateStockData(string $codalmacen): array
     {
         $stockData = [];
@@ -193,6 +212,11 @@ class StockRebuildManager
         return $stockData;
     }
 
+    /**
+     * Devuelve la conexión a la base de datos, creándola la primera vez.
+     *
+     * @return DataBase
+     */
     protected static function db(): DataBase
     {
         if (!isset(static::$db)) {
@@ -202,6 +226,12 @@ class StockRebuildManager
         return static::$db;
     }
 
+    /**
+     * Establece el producto a recalcular, o null para todos.
+     *
+     * @param int|null $idproducto producto.
+     * @return void
+     */
     public static function setIdProducto(?int $idproducto): void
     {
         static::$idproducto = $idproducto;

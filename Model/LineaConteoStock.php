@@ -59,6 +59,11 @@ class LineaConteoStock extends ModelClass
     /** @var string */
     public $referencia;
 
+    /**
+     * Valores por defecto: cantidad 1, fecha actual y usuario actual.
+     *
+     * @return void
+     */
     public function clear(): void
     {
         parent::clear();
@@ -67,6 +72,11 @@ class LineaConteoStock extends ModelClass
         $this->nick = Session::user()->nick;
     }
 
+    /**
+     * Elimina la línea; no se puede en un conteo completado salvo con bypassCompletedCheck.
+     *
+     * @return bool
+     */
     public function delete(): bool
     {
         if (false === $this->bypassCompletedCheck) {
@@ -80,6 +90,11 @@ class LineaConteoStock extends ModelClass
         return parent::delete();
     }
 
+    /**
+     * Devuelve el conteo al que pertenece.
+     *
+     * @return DinConteoStock
+     */
     public function getConteo(): DinConteoStock
     {
         $conteo = new DinConteoStock();
@@ -87,6 +102,11 @@ class LineaConteoStock extends ModelClass
         return $conteo;
     }
 
+    /**
+     * Devuelve el stock actual de la referencia en el almacén del conteo.
+     *
+     * @return Stock
+     */
     public function getStock(): Stock
     {
         $stock = new Stock();
@@ -98,6 +118,11 @@ class LineaConteoStock extends ModelClass
         return $stock;
     }
 
+    /**
+     * Devuelve la variante de la referencia.
+     *
+     * @return Variante
+     */
     public function getVariant(): Variante
     {
         $variante = new Variante();
@@ -105,6 +130,11 @@ class LineaConteoStock extends ModelClass
         return $variante;
     }
 
+    /**
+     * Carga las tablas de las que depende antes de crear la de líneas.
+     *
+     * @return string
+     */
     public function install(): string
     {
         // dependencias
@@ -114,16 +144,31 @@ class LineaConteoStock extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Columna de la clave primaria.
+     *
+     * @return string
+     */
     public static function primaryColumn(): string
     {
         return 'idlinea';
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'stocks_lineasconteos';
     }
 
+    /**
+     * Completa idproducto, fecha y usuario; rechaza líneas de conteos completados, cantidades negativas y productos sin control de stock.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->fecha = Tools::dateTime();

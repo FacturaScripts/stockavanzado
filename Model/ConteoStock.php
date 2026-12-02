@@ -64,6 +64,14 @@ class ConteoStock extends ModelClass
     /** @var string */
     public $observaciones;
 
+    /**
+     * Añade una línea al conteo, o suma a la existente de la misma referencia; valida que la referencia exista y sea del producto.
+     *
+     * @param string $referencia referencia de la variante.
+     * @param int $idproducto producto de la referencia.
+     * @param float $quantity cantidad contada.
+     * @return LineaConteoStock línea guardada, o una vacía si falla.
+     */
     public function addLine(string $referencia, int $idproducto, float $quantity): LineaConteoStock
     {
         if ($this->completed) {
@@ -114,6 +122,14 @@ class ConteoStock extends ModelClass
         return $line;
     }
 
+    /**
+     * Añade la línea solo si la cantidad difiere del stock actual del almacén.
+     *
+     * @param string $referencia referencia de la variante.
+     * @param int $idproducto producto de la referencia.
+     * @param float $quantity cantidad contada.
+     * @return LineaConteoStock línea guardada, o una vacía si no cambia o falla.
+     */
     public function addLineIfChanged(string $referencia, int $idproducto, float $quantity): LineaConteoStock
     {
         // comparamos con el stock actual del almacén; si no varía, no añadimos línea
@@ -131,6 +147,11 @@ class ConteoStock extends ModelClass
         return $this->addLine($referencia, $idproducto, $quantity);
     }
 
+    /**
+     * Valores por defecto: abierto, fecha de inicio de hoy y usuario actual.
+     *
+     * @return void
+     */
     public function clear(): void
     {
         parent::clear();
@@ -139,6 +160,11 @@ class ConteoStock extends ModelClass
         $this->nick = Session::user()->nick;
     }
 
+    /**
+     * Elimina el conteo y sus líneas; si estaba completado encola la reconstrucción de movimientos y stock de sus productos.
+     *
+     * @return bool
+     */
     public function delete(): bool
     {
         $conteo = new DinConteoStock();
@@ -192,17 +218,35 @@ class ConteoStock extends ModelClass
         return true;
     }
 
+    /**
+     * Devuelve el almacén del conteo.
+     *
+     * @return Almacen
+     */
     public function getAlmacen(): Almacen
     {
         return Almacenes::get($this->codalmacen);
     }
 
+    /**
+     * Devuelve las líneas del conteo.
+     *
+     * @param array $order orden de las líneas.
+     * @param int $offset desplazamiento.
+     * @param int $limit máximo de líneas (0 = todas).
+     * @return array
+     */
     public function getLines(array $order = [], int $offset = 0, int $limit = 0): array
     {
         $where = [Where::eq('idconteo', $this->idconteo)];
         return LineaConteoStock::all($where, $order, $offset, $limit);
     }
 
+    /**
+     * Carga las tablas de las que depende antes de crear la del conteo.
+     *
+     * @return string
+     */
     public function install(): string
     {
         // cargamos las dependencias
@@ -211,16 +255,31 @@ class ConteoStock extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Columna de la clave primaria.
+     *
+     * @return string
+     */
     public static function primaryColumn(): string
     {
         return 'idconteo';
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'stocks_conteos';
     }
 
+    /**
+     * Sanea las observaciones y comprueba que el almacén existe.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->observaciones = Tools::noHtml($this->observaciones);
@@ -234,6 +293,11 @@ class ConteoStock extends ModelClass
         return parent::test();
     }
 
+    /**
+     * Completa el conteo: crea los movimientos con la cantidad contada, actualiza el stock de cada referencia y marca el conteo como completado, todo en una transacción.
+     *
+     * @return bool
+     */
     public function updateStock(): bool
     {
         $conteo = new DinConteoStock();
@@ -327,11 +391,24 @@ class ConteoStock extends ModelClass
         return true;
     }
 
+    /**
+     * URL del conteo; el listado por defecto es el de almacenes.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list listado de retorno.
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'ListAlmacen?activetab=List'): string
     {
         return parent::url($type, $list);
     }
 
+    /**
+     * Impide cambiar almacén o fechas de un conteo completado y el almacén si ya tiene líneas; revalida las fechas.
+     *
+     * @param string $field campo que cambia.
+     * @return bool
+     */
     protected function onChange(string $field): bool
     {
         // si el conteo ya estaba completado, no se pueden modificar fechas ni almacén
@@ -355,6 +432,11 @@ class ConteoStock extends ModelClass
         return parent::onChange($field);
     }
 
+    /**
+     * Valida las fechas antes de insertar.
+     *
+     * @return bool
+     */
     protected function saveInsert(): bool
     {
         if (false === $this->testDate()) {
@@ -364,6 +446,11 @@ class ConteoStock extends ModelClass
         return parent::saveInsert();
     }
 
+    /**
+     * Valida las fechas: sin futuro, fin posterior al inicio y inicio no anterior al último conteo completado del almacén.
+     *
+     * @return bool
+     */
     protected function testDate(): bool
     {
         // no se permiten fechas futuras

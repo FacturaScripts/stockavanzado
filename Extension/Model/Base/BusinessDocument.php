@@ -27,6 +27,11 @@ use FacturaScripts\Dinamic\Lib\StockMovementManager;
  */
 class BusinessDocument
 {
+    /**
+     * Si cambia la fecha u hora del documento, encola la reconstrucción de los productos de sus líneas.
+     *
+     * @return Closure
+     */
     public function saveUpdate(): Closure
     {
         return function () {

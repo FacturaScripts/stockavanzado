@@ -1,0 +1,92 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "E-4171": "Almacén Central",
+      "Tranferencias": "Transferencias"
+    },
+    "keep": [
+      "ALG2",
+      "MF Pruebas",
+      "Almacén MF Pruebas"
+    ]
+  },
+  "hide": [
+    "select[name=\"idempresa\"]",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/ver-movimientos-de-stock-de-un-producto",
+  "captures": [
+    {
+      "name": "01-menu-almacen-productos",
+      "url": "ListProducto",
+      "steps": [
+        {
+          "click": "text=Almacén"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "text=Almacén",
+          "label": "1"
+        },
+        {
+          "target": ".dropdown-menu.show >> text=Productos",
+          "label": "2",
+          "arrow": "right"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        ".dropdown-menu.show"
+      ]
+    },
+    {
+      "name": "02-pestana-movimientos-del-producto",
+      "url": "EditProducto?code=3&activetab=ListMovimientoStock",
+      "highlight": [
+        {
+          "target": "#ListMovimientoStock-tab",
+          "label": "1"
+        }
+      ]
+    },
+    {
+      "name": "03-filtros-de-movimientos",
+      "url": "EditProducto?code=3&activetab=ListMovimientoStock",
+      "steps": [
+        {
+          "click": "text=Filtros"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "highlight": [
+        {
+          "target": "text=Filtros"
+        }
+      ]
+    },
+    {
+      "name": "04-movimientos-del-almacen",
+      "url": "EditAlmacen?code=ALG&activetab=ListMovimientoStock",
+      "highlight": [
+        {
+          "target": "a[href=\"#ListMovimientoStock\"]",
+          "label": "1"
+        }
+      ],
+      "clip": [
+        "a[href=\"#ListStock\"]",
+        "tbody tr:nth-child(5)"
+      ]
+    }
+  ]
+}

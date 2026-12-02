@@ -30,6 +30,11 @@ use FacturaScripts\Core\Where;
  */
 class EditAlmacen
 {
+    /**
+     * Añade al almacén las pestañas de movimientos, conteos e histórico de stock valorado.
+     *
+     * @return Closure
+     */
     protected function createViews(): Closure
     {
         return function () {
@@ -39,6 +44,11 @@ class EditAlmacen
         };
     }
 
+    /**
+     * Pestaña de conteos del almacén, con filtros de periodo, estado y usuario.
+     *
+     * @return Closure
+     */
     protected function createViewsCounts(): Closure
     {
         return function ($viewName = 'ListConteoStock') {
@@ -81,6 +91,11 @@ class EditAlmacen
     }
 
 
+    /**
+     * Pestaña de movimientos del almacén, con filtros de periodo y cantidad.
+     *
+     * @return Closure
+     */
     protected function createViewsMovements(): Closure
     {
         return function ($viewName = 'ListMovimientoStock') {
@@ -101,6 +116,11 @@ class EditAlmacen
         };
     }
 
+    /**
+     * Filtra las pestañas añadidas por el almacén que se está editando.
+     *
+     * @return Closure
+     */
     protected function loadData(): Closure
     {
         return function ($viewName, $view) {

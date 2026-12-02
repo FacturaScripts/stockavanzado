@@ -39,6 +39,11 @@ use FacturaScripts\Dinamic\Model\WorkEvent;
  */
 class EditProducto
 {
+    /**
+     * Cambia el stock de un almacén creando y completando un conteo de una línea, dentro de una transacción.
+     *
+     * @return Closure
+     */
     protected function changeStockAction(): Closure
     {
         return function () {
@@ -90,6 +95,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Carga el JS de los botones, bloquea la edición manual de la cantidad y añade la pestaña de movimientos.
+     *
+     * @return Closure
+     */
     protected function createViews(): Closure
     {
         return function () {
@@ -104,6 +114,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Pestaña de movimientos del producto con filtros; los botones de reconstruir solo salen con debug activo.
+     *
+     * @return Closure
+     */
     protected function createViewsMovements(): Closure
     {
         return function ($viewName = 'ListMovimientoStock') {
@@ -153,6 +168,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Atiende las acciones del plugin: change-stock, rebuild-movements, rebuild-stock y wait-queue-end.
+     *
+     * @return Closure
+     */
     protected function execPreviousAction(): Closure
     {
         return function ($action) {
@@ -176,6 +196,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Carga los movimientos del producto y oculta la pestaña si no tiene ninguno.
+     *
+     * @return Closure
+     */
     protected function loadData(): Closure
     {
         return function ($viewName, $view) {
@@ -189,6 +214,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Encola la reconstrucción de movimientos del producto (solo admin con debug) y espera a que termine.
+     *
+     * @return Closure
+     */
     protected function rebuildMovementsAction(): Closure
     {
         return function () {
@@ -226,6 +256,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Recalcula el stock del producto a partir de sus movimientos (solo admin con debug), si no hay una reconstrucción pendiente.
+     *
+     * @return Closure
+     */
     protected function rebuildStockAction(): Closure
     {
         return function () {
@@ -261,6 +296,11 @@ class EditProducto
         };
     }
 
+    /**
+     * Recarga la ficha hasta que no queden eventos pendientes en la cola.
+     *
+     * @return Closure
+     */
     protected function waitQueueEnd(): Closure
     {
         return function () {

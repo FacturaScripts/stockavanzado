@@ -31,6 +31,11 @@ use FacturaScripts\Dinamic\Lib\ProductType;
  */
 class ReportStock extends ListController
 {
+    /**
+     * Datos de la página: informe de stock dentro del menú de informes.
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -40,6 +45,11 @@ class ReportStock extends ListController
         return $data;
     }
 
+    /**
+     * Crea las pestañas del informe: stock, movimientos, transferencias y conteos.
+     *
+     * @return void
+     */
     protected function createViews()
     {
         $this->createViewsStock();
@@ -48,6 +58,12 @@ class ReportStock extends ListController
         $this->createViewsCounting();
     }
 
+    /**
+     * Pestaña de conteos de stock, solo de consulta.
+     *
+     * @param string $viewName nombre de la vista.
+     * @return void
+     */
     protected function createViewsCounting(string $viewName = 'ListConteoStock'): void
     {
         $this->addView($viewName, 'ConteoStock', 'stock-counts', 'fa-solid fa-scroll')
@@ -66,6 +82,12 @@ class ReportStock extends ListController
         $this->setSettings($viewName, 'checkBoxes', false);
     }
 
+    /**
+     * Pestaña de movimientos de stock, solo de consulta.
+     *
+     * @param string $viewName nombre de la vista.
+     * @return void
+     */
     protected function createViewsMovements(string $viewName = 'ListMovimientoStock'): void
     {
         $warehouses = $this->codeModel->all('almacenes', 'codalmacen', 'nombre');
@@ -81,6 +103,12 @@ class ReportStock extends ListController
             ->setSettings('checkBoxes', false);
     }
 
+    /**
+     * Pestaña de stock por variante y almacén con filtros por mínimos, excesos, estado, tipo, almacén, fabricante y familia.
+     *
+     * @param string $viewName nombre de la vista.
+     * @return void
+     */
     protected function createViewsStock(string $viewName = 'StockVariante'): void
     {
         $values = [
@@ -138,6 +166,12 @@ class ReportStock extends ListController
             ->setSettings('checkBoxes', false);
     }
 
+    /**
+     * Pestaña de transferencias de stock, solo de consulta.
+     *
+     * @param string $viewName nombre de la vista.
+     * @return void
+     */
     protected function createViewsTransfers(string $viewName = 'ListTransferenciaStock'): void
     {
         $warehouses = $this->codeModel->all('almacenes', 'codalmacen', 'nombre');

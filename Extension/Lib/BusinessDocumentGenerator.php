@@ -23,8 +23,14 @@ use Closure;
 use FacturaScripts\Core\Model\Base\TransformerDocument;
 use FacturaScripts\Dinamic\Lib\StockMovementManager;
 
+/** Extensión del generador de documentos: al transformar un documento cambian los movimientos de origen y destino. */
 class BusinessDocumentGenerator
 {
+    /**
+     * Encola la reconstrucción de los productos de la línea original y de la nueva.
+     *
+     * @return Closure
+     */
     public function cloneLine(): Closure
     {
         return function ($prototype, $line, $cantidad, $newDoc, $newLine) {

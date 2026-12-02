@@ -29,18 +29,27 @@ use FacturaScripts\Dinamic\Model\Stock;
 use FacturaScripts\Dinamic\Model\User;
 
 /**
- * Esta clase sirve para corregir los ids de los productos en las líneas y movimientos.
+ * Esta clase avisa por correo a los administradores de los stocks que alcanzan su mínimo o máximo.
  *
  * @author Daniel Fernández Giménez <contacto@danielfg.es>
  */
 class StockMinMaxManager
 {
+    /** Nombre de la notificación de stock mínimo. */
     const NOTIFICATION_STOCK_MIN = 'stock_min';
+    /** Nombre de la notificación de stock máximo. */
     const NOTIFICATION_STOCK_MAX = 'stock_max';
 
     /** @var DataBase */
     protected static $db;
 
+    /**
+     * Busca los stocks en mínimo o máximo sin avisar, envía el correo a los administradores y marca el aviso.
+     *
+     * @param array $messages mensajes de salida.
+     * @param bool $cron si es true no se muestran los mensajes en el log.
+     * @return void
+     */
     public static function notify(array &$messages = [], bool $cron = false): void
     {
         static::$db = new DataBase();
@@ -62,6 +71,12 @@ class StockMinMaxManager
         }
     }
 
+    /**
+     * Convierte los stocks en bloques de correo, con un título por almacén y una línea por referencia.
+     *
+     * @param array $stocks filas de stocks.
+     * @return array
+     */
     private static function getBlocks(array $stocks): array
     {
         $blocks = [];
@@ -75,6 +90,12 @@ class StockMinMaxManager
         return $blocks;
     }
 
+    /**
+     * Agrupa las referencias por almacén (clave código|nombre).
+     *
+     * @param array $stocks filas de stocks.
+     * @return array
+     */
     private static function getStocksFormatted(array $stocks): array
     {
         $formatted = [];
@@ -91,11 +112,22 @@ class StockMinMaxManager
         return $formatted;
     }
 
+    /**
+     * Devuelve los usuarios administradores, que reciben los avisos.
+     *
+     * @return array
+     */
     private static function getUsers(): array
     {
         return User::allWhereEq('admin', true);
     }
 
+    /**
+     * Avisa de los stocks cuya cantidad alcanza el máximo y marca la fecha del aviso.
+     *
+     * @param array $messages mensajes de salida.
+     * @return void
+     */
     private static function stockMax(array &$messages): void
     {
         $messages[] = '- Búsqueda de productos con stock máximo ...';
@@ -155,6 +187,12 @@ class StockMinMaxManager
         }
     }
 
+    /**
+     * Avisa de los stocks cuya cantidad llega al mínimo y marca la fecha del aviso.
+     *
+     * @param array $messages mensajes de salida.
+     * @return void
+     */
     private static function stockMin(array &$messages): void
     {
         $messages[] = '- Búsqueda de productos con stock mínimo ...';

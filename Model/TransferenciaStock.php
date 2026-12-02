@@ -64,6 +64,14 @@ class TransferenciaStock extends ModelClass
     /**  @var string */
     public $observaciones;
 
+    /**
+     * Añade una línea a la transferencia, o suma a la existente de la misma referencia.
+     *
+     * @param string $referencia referencia de la variante.
+     * @param int $idproducto producto de la referencia.
+     * @param float $quantity cantidad a transferir.
+     * @return LineaTransferenciaStock línea guardada.
+     */
     public function addLine(string $referencia, int $idproducto, float $quantity): LineaTransferenciaStock
     {
         if ($this->completed) {
@@ -101,6 +109,11 @@ class TransferenciaStock extends ModelClass
         return $line;
     }
 
+    /**
+     * Valores por defecto: abierta, fecha y hora actuales y usuario actual.
+     *
+     * @return void
+     */
     public function clear(): void
     {
         parent::clear();
@@ -109,6 +122,11 @@ class TransferenciaStock extends ModelClass
         $this->nick = Session::user()->nick;
     }
 
+    /**
+     * Elimina la transferencia; si estaba completada deshace el traspaso de cada línea.
+     *
+     * @return bool
+     */
     public function delete(): bool
     {
         $transfer = new DinTransferenciaStock();
@@ -179,12 +197,25 @@ class TransferenciaStock extends ModelClass
         return true;
     }
 
+    /**
+     * Devuelve las líneas de la transferencia.
+     *
+     * @param array $order orden de las líneas.
+     * @param int $offset desplazamiento.
+     * @param int $limit máximo de líneas (0 = todas).
+     * @return array
+     */
     public function getLines(array $order = [], int $offset = 0, int $limit = 0): array
     {
         $where = [Where::eq('idtrans', $this->id())];
         return LineaTransferenciaStock::all($where, $order, $offset, $limit);
     }
 
+    /**
+     * Devuelve el almacén de destino.
+     *
+     * @return Almacen
+     */
     public function getWarehouseDest(): Almacen
     {
         $warehouse = new Almacen();
@@ -192,6 +223,11 @@ class TransferenciaStock extends ModelClass
         return $warehouse;
     }
 
+    /**
+     * Devuelve el almacén de origen.
+     *
+     * @return Almacen
+     */
     public function getWarehouseOrig(): Almacen
     {
         $warehouse = new Almacen();
@@ -199,6 +235,11 @@ class TransferenciaStock extends ModelClass
         return $warehouse;
     }
 
+    /**
+     * Carga las tablas de las que depende antes de crear la de transferencias.
+     *
+     * @return string
+     */
     public function install(): string
     {
         // dependencias
@@ -207,16 +248,31 @@ class TransferenciaStock extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Columna de la clave primaria.
+     *
+     * @return string
+     */
     public static function primaryColumn(): string
     {
         return 'idtrans';
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'stocks_transferencias';
     }
 
+    /**
+     * Sanea las observaciones y comprueba que los almacenes son distintos y de la misma empresa.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->observaciones = Tools::noHtml($this->observaciones);
@@ -234,6 +290,11 @@ class TransferenciaStock extends ModelClass
         return parent::test();
     }
 
+    /**
+     * Completa la transferencia: comprueba el stock de origen, lo mueve al destino y encola la reconstrucción de movimientos, en una transacción.
+     *
+     * @return bool
+     */
     public function transferStock(): bool
     {
         $transfer = new DinTransferenciaStock();
@@ -316,11 +377,24 @@ class TransferenciaStock extends ModelClass
         return true;
     }
 
+    /**
+     * URL de la transferencia; el listado por defecto es el de almacenes.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list listado de retorno.
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'ListAlmacen?activetab=List'): string
     {
         return parent::url($type, $list);
     }
 
+    /**
+     * Devuelve la empresa de un almacén.
+     *
+     * @param string $codalmacen almacén.
+     * @return int
+     */
     protected function getIdempresa(string $codalmacen): int
     {
         $warehouse = new Almacen;
@@ -328,6 +402,12 @@ class TransferenciaStock extends ModelClass
         return $warehouse->idempresa;
     }
 
+    /**
+     * Revalida la fecha cuando cambia.
+     *
+     * @param string $field campo que cambia.
+     * @return bool
+     */
     protected function onChange(string $field): bool
     {
         if ($field === 'fecha' && false === $this->testDate()) {
@@ -337,6 +417,11 @@ class TransferenciaStock extends ModelClass
         return parent::onChange($field);
     }
 
+    /**
+     * Valida la fecha antes de insertar.
+     *
+     * @return bool
+     */
     protected function saveInsert(): bool
     {
         if (false === $this->testDate()) {
@@ -346,6 +431,11 @@ class TransferenciaStock extends ModelClass
         return parent::saveInsert();
     }
 
+    /**
+     * Valida la fecha: no futura y no anterior al último conteo completado de los almacenes de origen y destino.
+     *
+     * @return bool
+     */
     protected function testDate(): bool
     {
         if (empty($this->fecha)) {

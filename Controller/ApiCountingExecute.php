@@ -23,8 +23,17 @@ use FacturaScripts\Core\Template\ApiController;
 use FacturaScripts\Dinamic\Model\ConteoStock;
 use FacturaScripts\Core\Response;
 
+/**
+ * Recurso de la API que ejecuta (completa) un conteo de stock abierto.
+ * Recibe POST con el parámetro "code" (id) y responde JSON con "status" y "message".
+ */
 class ApiCountingExecute extends ApiController
 {
+    /**
+     * Atiende la petición: solo POST; devuelve 404 si no existe la conteo, 400 si ya estaba completada y 500 si falla al ejecutarla.
+     *
+     * @return void
+     */
     protected function runResource(): void
     {
         // si la llamada no es post, devolvemos un error

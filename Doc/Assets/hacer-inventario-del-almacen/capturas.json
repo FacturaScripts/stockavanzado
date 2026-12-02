@@ -1,0 +1,148 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "E-4171": "Almacén Central",
+      "Tranferencias": "Transferencias"
+    },
+    "keep": [
+      "ALG2",
+      "MF Pruebas",
+      "Almacén MF Pruebas"
+    ]
+  },
+  "hide": [
+    "select[name=\"idempresa\"]",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/hacer-inventario-del-almacen",
+  "captures": [
+    {
+      "name": "01-conteos-del-almacen",
+      "url": "EditAlmacen?code=ALG&activetab=ListConteoStock",
+      "highlight": [
+        {
+          "target": "a[href=\"#ListConteoStock\"]",
+          "label": "2"
+        },
+        {
+          "target": "#ListConteoStock .btn-success",
+          "label": "3",
+          "arrow": "down"
+        }
+      ],
+      "clip": [
+        "a[href=\"#ListStock\"]",
+        "tbody tr:nth-child(5)"
+      ],
+      "margin": 12
+    },
+    {
+      "name": "02-nuevo-conteo",
+      "url": "EditConteoStock",
+      "highlight": [
+        {
+          "target": "select[name=\"codalmacen\"]",
+          "label": "1"
+        },
+        {
+          "target": "textarea[name=\"observaciones\"]",
+          "label": "2"
+        },
+        {
+          "target": "text=Guardar",
+          "label": "3"
+        }
+      ],
+      "clip": [
+        "nav.navbar",
+        "text=Guardar"
+      ],
+      "margin": 24
+    },
+    {
+      "name": "03-anadir-productos",
+      "url": "EditConteoStock?code=33",
+      "highlight": [
+        {
+          "target": "#addLineBarras",
+          "label": "1"
+        },
+        {
+          "target": "#addLineReferencia",
+          "label": "2"
+        },
+        {
+          "target": "text=Añadir",
+          "label": "3"
+        },
+        {
+          "target": "text=Precargar",
+          "label": "4"
+        }
+      ],
+      "clip": [
+        "text=Añade líneas a este listado",
+        "text=Actualizar stock",
+        "#lineaCantidad102"
+      ],
+      "margin": 16
+    },
+    {
+      "name": "04-precargar-productos",
+      "url": "EditConteoStock?code=33",
+      "steps": [
+        {
+          "click": "text=Precargar"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "highlight": [
+        {
+          "target": "#preloadFamily",
+          "label": "1"
+        },
+        {
+          "target": "#preloadRadios1",
+          "label": "2"
+        },
+        {
+          "target": "#preloadRadios2",
+          "label": "3"
+        }
+      ],
+      "clip": [
+        ".modal.show .modal-content"
+      ],
+      "margin": 24
+    },
+    {
+      "name": "05-actualizar-stock",
+      "url": "EditConteoStock?code=33",
+      "highlight": [
+        {
+          "target": "#lineaCantidad103",
+          "label": "1"
+        },
+        {
+          "target": "text=Actualizar stock",
+          "label": "2"
+        }
+      ],
+      "clip": [
+        "text=Añade líneas a este listado",
+        "text=Actualizar stock",
+        "#lineaCantidad102"
+      ],
+      "margin": 16
+    }
+  ]
+}

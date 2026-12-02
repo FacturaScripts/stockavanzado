@@ -41,6 +41,11 @@ class StockVariante extends JoinModel
         $this->setMasterModel(new Producto());
     }
 
+    /**
+     * Campos de la consulta, incluidos los totales a coste y precio, la diferencia falta/sobra y el total de movimientos.
+     *
+     * @return array
+     */
     protected function getFields(): array
     {
         return [
@@ -72,6 +77,11 @@ class StockVariante extends JoinModel
         ];
     }
 
+    /**
+     * Tablas y uniones de la consulta.
+     *
+     * @return string
+     */
     protected function getSQLFrom(): string
     {
         return 'variantes'
@@ -79,6 +89,11 @@ class StockVariante extends JoinModel
             . ' LEFT JOIN productos ON productos.idproducto = variantes.idproducto';
     }
 
+    /**
+     * Tablas implicadas, para comprobar que existen.
+     *
+     * @return array
+     */
     protected function getTables(): array
     {
         return ['productos', 'stocks', 'variantes', 'stocks_movimientos'];

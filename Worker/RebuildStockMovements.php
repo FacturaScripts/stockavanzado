@@ -25,8 +25,15 @@ use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Lib\StockMovementManager;
 use FacturaScripts\Dinamic\Lib\StockRebuildManager;
 
+/** Worker que reconstruye los movimientos de stock de un producto y, si se pide, recalcula también su stock. */
 class RebuildStockMovements extends WorkerClass
 {
+    /**
+     * Reconstruye los movimientos del producto y, si el evento lo pide o el ajuste stock_rebuild está activo, su stock.
+     *
+     * @param WorkEvent $event evento; su valor es el idproducto.
+     * @return bool
+     */
     public function run(WorkEvent $event): bool
     {
         // el rebuild ya recalcula los saldos de los movimientos

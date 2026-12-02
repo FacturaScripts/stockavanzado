@@ -1,0 +1,71 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "E-4171": "Almacén Central",
+      "Tranferencias": "Transferencias"
+    },
+    "keep": [
+      "ALG2",
+      "MF Pruebas",
+      "Almacén MF Pruebas"
+    ]
+  },
+  "hide": [
+    "select[name=\"idempresa\"]",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/usar-el-informe-de-stock",
+  "captures": [
+    {
+      "name": "01-pestanas-del-informe",
+      "url": "ReportStock",
+      "highlight": [
+        {
+          "target": "a[href=\"#StockVariante\"]",
+          "label": "1"
+        },
+        {
+          "target": "a[href=\"#ListMovimientoStock\"]",
+          "label": "2"
+        },
+        {
+          "target": "a[href=\"#ListTransferenciaStock\"]",
+          "label": "3"
+        },
+        {
+          "target": "a[href=\"#ListConteoStock\"]",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "name": "02-filtros-de-stock",
+      "url": "ReportStock",
+      "steps": [
+        {
+          "click": "text=Filtros"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "highlight": [
+        {
+          "target": "select[name=\"filtertype\"]",
+          "label": "1"
+        },
+        {
+          "target": "select[name=\"filterstatus\"]",
+          "label": "2"
+        }
+      ]
+    }
+  ]
+}

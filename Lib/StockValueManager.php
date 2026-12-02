@@ -33,6 +33,14 @@ use FacturaScripts\Dinamic\Model\StockValoradoHistorico;
  */
 class StockValueManager
 {
+    /**
+     * Guarda el histórico del stock valorado (coste y precio) del día, para un almacén o todos; no repite si ya existe.
+     *
+     * @param string|null $codalmacen almacén, o null para todos.
+     * @param array $messages mensajes de salida.
+     * @param bool $cron si es true no se muestran los mensajes en el log.
+     * @return void
+     */
     public static function calculate(?string $codalmacen = null, array &$messages = [], bool $cron = false): void
     {
         $db = new DataBase();
@@ -75,6 +83,13 @@ class StockValueManager
         }
     }
 
+    /**
+     * Suma cantidad por coste de las variantes con stock positivo del almacén.
+     *
+     * @param DataBase $db conexión.
+     * @param Almacen $warehouse almacén.
+     * @return float
+     */
     protected static function getCost(DataBase $db, Almacen $warehouse): float
     {
         $total = 0.0;
@@ -99,6 +114,13 @@ class StockValueManager
         return $total;
     }
 
+    /**
+     * Suma cantidad por precio de las variantes con stock positivo del almacén.
+     *
+     * @param DataBase $db conexión.
+     * @param Almacen $warehouse almacén.
+     * @return float
+     */
     protected static function getPrice(DataBase $db, Almacen $warehouse): float
     {
         $total = 0.0;

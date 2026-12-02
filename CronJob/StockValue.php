@@ -23,10 +23,17 @@ use FacturaScripts\Core\Template\CronJobClass;
 use FacturaScripts\Core\Tools;
 use FacturaScripts\Dinamic\Lib\StockValueManager;
 
+/** Tarea diaria que guarda el histórico del stock valorado de los almacenes. */
 final class StockValue extends CronJobClass
 {
     const JOB_NAME = 'stock-value';
 
+    /**
+     * Calcula y guarda el stock valorado del almacén indicado o de todos.
+     *
+     * @param string|null $codalmacen almacén a calcular, o null para todos.
+     * @return void
+     */
     public static function run(?string $codalmacen = null): void
     {
         self::echo("\n\n* JOB: " . self::JOB_NAME . ' ...');

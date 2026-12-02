@@ -1,0 +1,80 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "E-4171": "Almacén Central",
+      "Tranferencias": "Transferencias"
+    },
+    "keep": [
+      "ALG2",
+      "MF Pruebas",
+      "Almacén MF Pruebas"
+    ]
+  },
+  "hide": [
+    "select[name=\"idempresa\"]",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/reconstruir-movimientos-de-stock",
+  "captures": [
+    {
+      "name": "01-trabajo-movements-rebuild",
+      "url": "ListLogMessage?activetab=ListCronJob",
+      "steps": [
+        {
+          "eval": "var i=document.querySelector('input[name=\"query\"]:not([type=hidden])'); var f=Array.from(document.querySelectorAll('input[name=\"query\"]')).filter(function(x){return x.offsetParent!==null})[0]; f.value='movements-rebuild'; f.form.submit();"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "a[href=\"#ListCronJob\"]",
+          "label": "3"
+        },
+        {
+          "target": "text=movements-rebuild",
+          "label": "4"
+        }
+      ]
+    },
+    {
+      "name": "02-botones-reconstruir",
+      "url": "EditProducto?code=3&activetab=ListMovimientoStock",
+      "highlight": [
+        {
+          "target": "text=Reconstruir movimientos",
+          "label": "1"
+        },
+        {
+          "target": "text=Reconstruir stock",
+          "label": "2"
+        }
+      ]
+    },
+    {
+      "name": "03-ajuste-reconstruir-stock",
+      "url": "EditSettings?activetab=SettingsDefault",
+      "steps": [
+        {
+          "scroll_to": "input[name=\"stock_rebuild\"]"
+        }
+      ],
+      "highlight": [
+        {
+          "target": "input[name=\"stock_rebuild\"]"
+        }
+      ],
+      "clip": [
+        "text=Política de precio de coste",
+        "text=Permitir la venta sin stock en nuevos productos",
+        "input[name=\"stock_rebuild\"]"
+      ],
+      "margin": 40
+    }
+  ]
+}

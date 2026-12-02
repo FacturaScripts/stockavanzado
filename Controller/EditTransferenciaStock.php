@@ -38,6 +38,11 @@ class EditTransferenciaStock extends EditController
     /** número máximo de líneas por cada petición ajax de renderLines */
     const RENDER_LINES_LIMIT = 1000;
 
+    /**
+     * Devuelve las familias de producto para el filtro de la ficha, con la opción vacía al principio.
+     *
+     * @return array
+     */
     public function getFamilySelect(): array
     {
         $families = [];
@@ -50,11 +55,21 @@ class EditTransferenciaStock extends EditController
         return $families;
     }
 
+    /**
+     * Nombre del modelo que edita el controlador.
+     *
+     * @return string
+     */
     public function getModelClassName(): string
     {
         return 'TransferenciaStock';
     }
 
+    /**
+     * Datos de la página: menú de almacenes, no aparece en el menú y se carga desde los listados.
+     *
+     * @return array
+     */
     public function getPageData(): array
     {
         $data = parent::getPageData();
@@ -64,6 +79,11 @@ class EditTransferenciaStock extends EditController
         return $data;
     }
 
+    /**
+     * Acción ajax: añade una línea al transferencia (por referencia o código de barras) y devuelve el resultado en JSON.
+     *
+     * @return array
+     */
     protected function addLineAction(): array
     {
         // permisos
@@ -114,6 +134,11 @@ class EditTransferenciaStock extends EditController
         return ['addLine' => true];
     }
 
+    /**
+     * Acción ajax: busca productos para el autocompletado del formulario de líneas.
+     *
+     * @return array
+     */
     protected function autocompleteProductAction(): array
     {
         $list = [];
@@ -136,6 +161,11 @@ class EditTransferenciaStock extends EditController
         ];
     }
 
+    /**
+     * Crea las vistas del controlador: la ficha del transferencia y la tabla de líneas.
+     *
+     * @return void
+     */
     protected function createViews()
     {
         parent::createViews();
@@ -143,11 +173,22 @@ class EditTransferenciaStock extends EditController
         $this->createViewsLines();
     }
 
+    /**
+     * Añade la vista HTML con las líneas del transferencia.
+     *
+     * @param string $viewName nombre de la vista de líneas.
+     * @return void
+     */
     protected function createViewsLines(string $viewName = 'EditTransferenciaStockLines'): void
     {
         $this->addHtmlView($viewName, $viewName, 'LineaTransferenciaStock', 'lines', 'fa-solid fa-list');
     }
 
+    /**
+     * Acción ajax: elimina una línea del transferencia abierto.
+     *
+     * @return array
+     */
     protected function deleteLineAction(): array
     {
         if (false === $this->permissions->allowDelete) {
@@ -183,6 +224,11 @@ class EditTransferenciaStock extends EditController
         return ['deleteLine' => false];
     }
 
+    /**
+     * Exporta o imprime el transferencia junto con sus líneas.
+     *
+     * @return void
+     */
     protected function exportAction()
     {
         if (false === $this->views[$this->active]->settings['btnPrint'] ||
@@ -287,12 +333,22 @@ class EditTransferenciaStock extends EditController
         };
     }
 
+    /**
+     * Lee los mensajes del log para devolverlos en las respuestas ajax.
+     *
+     * @return array
+     */
     protected function getMessages(): array
     {
         $logLevels = ['critical', 'error', 'info', 'notice', 'warning'];
         return Tools::log()->read('master', $logLevels);
     }
 
+    /**
+     * Acción ajax: devuelve el HTML de las líneas por bloques para no cargarlas todas de una vez.
+     *
+     * @return array
+     */
     protected function getRenderLines(): array
     {
         $offset = (int)$this->request->request->get('offset', 0);
@@ -403,6 +459,12 @@ class EditTransferenciaStock extends EditController
         ];
     }
 
+    /**
+     * Genera las filas HTML de la tabla de líneas.
+     *
+     * @param array $tableBody filas ya preparadas.
+     * @return string
+     */
     protected function getRenderLinesRows(array $tableBody): string
     {
         $html = '';
@@ -415,6 +477,13 @@ class EditTransferenciaStock extends EditController
         return $html;
     }
 
+    /**
+     * Genera el HTML de la tabla de líneas completa.
+     *
+     * @param array $tableHead cabeceras de la tabla.
+     * @param array $tableBody filas ya preparadas.
+     * @return string
+     */
     protected function getRenderLinesTable(array $tableHead, array $tableBody): string
     {
         if (empty($tableHead) || empty($tableBody)) {
@@ -431,6 +500,13 @@ class EditTransferenciaStock extends EditController
             . '</tbody>';
     }
 
+    /**
+     * Carga los datos de cada vista; la de líneas se pinta por ajax.
+     *
+     * @param string $viewName nombre de la vista.
+     * @param mixed $view vista que se carga.
+     * @return void
+     */
     protected function loadData($viewName, $view)
     {
         $mvn = $this->getMainViewName();
@@ -442,6 +518,11 @@ class EditTransferenciaStock extends EditController
         }
     }
 
+    /**
+     * Acción ajax: devuelve los datos de un producto (stock, variantes) antes de añadirlo.
+     *
+     * @return array
+     */
     protected function preloadProductAction(): array
     {
         if (false === $this->permissions->allowUpdate) {
@@ -492,6 +573,11 @@ class EditTransferenciaStock extends EditController
         return ['preloadProduct' => true];
     }
 
+    /**
+     * Completa la transferencia: mueve el stock entre almacenes y encola sus movimientos.
+     *
+     * @return bool
+     */
     protected function transferStockAction(): bool
     {
         if (false === $this->permissions->allowUpdate) {
@@ -519,6 +605,11 @@ class EditTransferenciaStock extends EditController
         return true;
     }
 
+    /**
+     * Acción ajax: actualiza la cantidad de una línea del transferencia.
+     *
+     * @return array
+     */
     protected function updateLineAction(): array
     {
         if (false === $this->permissions->allowUpdate) {

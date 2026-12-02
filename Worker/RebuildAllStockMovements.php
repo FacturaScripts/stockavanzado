@@ -32,6 +32,12 @@ use FacturaScripts\Dinamic\Lib\StockMovementManager;
  */
 class RebuildAllStockMovements extends WorkerClass
 {
+    /**
+     * Encola la reconstrucción de la siguiente página de productos y, si quedan más, el siguiente evento de recorrido.
+     *
+     * @param WorkEvent $event evento; su valor es el último idproducto revisado.
+     * @return bool
+     */
     public function run(WorkEvent $event): bool
     {
         // el valor del evento es el último idproducto revisado

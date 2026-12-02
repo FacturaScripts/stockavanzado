@@ -1,0 +1,45 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "E-4171": "Almacén Central",
+      "Tranferencias": "Transferencias"
+    },
+    "keep": [
+      "ALG2",
+      "MF Pruebas",
+      "Almacén MF Pruebas"
+    ]
+  },
+  "hide": [
+    "select[name=\"idempresa\"]",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/avisos-de-stock-minimo-y-maximo",
+  "captures": [
+    {
+      "name": "01-stock-minimo-y-maximo",
+      "url": "EditProducto?code=1&activetab=EditStock",
+      "highlight": [
+        {
+          "target": "input[name=\"stockmin\"]",
+          "label": "1"
+        },
+        {
+          "target": "input[name=\"stockmax\"]",
+          "label": "2"
+        }
+      ],
+      "clip": [
+        "#EditStock-tab",
+        "text=Guardar"
+      ]
+    }
+  ]
+}

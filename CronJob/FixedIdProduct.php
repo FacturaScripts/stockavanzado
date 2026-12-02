@@ -36,11 +36,18 @@ use FacturaScripts\Core\Template\CronJobClass;
  */
 final class FixedIdProduct extends CronJobClass
 {
+    /** Nombre de la tarea del cron. */
     const JOB_NAME = 'fixed-id-product';
     const JOB_PERIOD = '1 month';
 
+    /** @var DataBase|null conexión reutilizada. */
     private static $db;
 
+    /**
+     * Corrige el idproducto de todas las tablas afectadas y guarda la salida del cron.
+     *
+     * @return void
+     */
     public static function run(): void
     {
         self::echo("\n\n* JOB: " . self::JOB_NAME . ' ...');
@@ -62,6 +69,13 @@ final class FixedIdProduct extends CronJobClass
         self::saveEcho();
     }
 
+    /**
+     * Corrige el idproducto de una tabla tomándolo de la variante de cada referencia.
+     *
+     * @param string $table tabla a revisar.
+     * @param string $pk columna de clave primaria de la tabla.
+     * @return void
+     */
     protected static function fixTable(string $table, string $pk): void
     {
         // si la tabla no existe, salimos
@@ -99,6 +113,11 @@ final class FixedIdProduct extends CronJobClass
         }
     }
 
+    /**
+     * Devuelve la conexión a la base de datos, creándola la primera vez.
+     *
+     * @return DataBase
+     */
     protected static function db(): DataBase
     {
         if (self::$db === null) {

@@ -60,6 +60,11 @@ class LineaTransferenciaStock extends ModelClass
     /** @var string */
     public $referencia;
 
+    /**
+     * Valores por defecto: cantidad 1, fecha actual y usuario actual.
+     *
+     * @return void
+     */
     public function clear(): void
     {
         parent::clear();
@@ -68,6 +73,11 @@ class LineaTransferenciaStock extends ModelClass
         $this->nick = Session::user()->nick;
     }
 
+    /**
+     * Elimina la línea; no se puede en una transferencia completada salvo con bypassCompletedCheck.
+     *
+     * @return bool
+     */
     public function delete(): bool
     {
         if (false === $this->bypassCompletedCheck) {
@@ -81,6 +91,11 @@ class LineaTransferenciaStock extends ModelClass
         return parent::delete();
     }
 
+    /**
+     * Devuelve el stock de la referencia en el almacén de destino.
+     *
+     * @return Stock
+     */
     public function getStockDest(): Stock
     {
         $stock = new Stock();
@@ -92,6 +107,11 @@ class LineaTransferenciaStock extends ModelClass
         return $stock;
     }
 
+    /**
+     * Devuelve el stock de la referencia en el almacén de origen.
+     *
+     * @return Stock
+     */
     public function getStockOrig(): Stock
     {
         $stock = new Stock();
@@ -103,6 +123,11 @@ class LineaTransferenciaStock extends ModelClass
         return $stock;
     }
 
+    /**
+     * Devuelve la transferencia a la que pertenece.
+     *
+     * @return DinTransferenciaStock
+     */
     public function getTransference(): DinTransferenciaStock
     {
         $trans = new DinTransferenciaStock();
@@ -110,6 +135,11 @@ class LineaTransferenciaStock extends ModelClass
         return $trans;
     }
 
+    /**
+     * Devuelve la variante de la referencia.
+     *
+     * @return Variante
+     */
     public function getVariant(): Variante
     {
         $variant = new Variante();
@@ -117,6 +147,11 @@ class LineaTransferenciaStock extends ModelClass
         return $variant;
     }
 
+    /**
+     * Carga las tablas de las que depende antes de crear la de líneas.
+     *
+     * @return string
+     */
     public function install(): string
     {
         // dependencias
@@ -126,11 +161,21 @@ class LineaTransferenciaStock extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Columna de la clave primaria.
+     *
+     * @return string
+     */
     public static function primaryColumn(): string
     {
         return 'idlinea';
     }
 
+    /**
+     * Completa idproducto, fecha y usuario; rechaza líneas de transferencias completadas, cantidades no positivas y productos sin control de stock.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->fecha = Tools::dateTime();
@@ -160,6 +205,11 @@ class LineaTransferenciaStock extends ModelClass
         return parent::test();
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'stocks_lineastransferencias';

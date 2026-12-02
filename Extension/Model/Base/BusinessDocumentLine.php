@@ -27,6 +27,11 @@ use FacturaScripts\Dinamic\Lib\StockMovementManager;
  */
 class BusinessDocumentLine
 {
+    /**
+     * Encola la reconstrucción del producto cuando el documento cambia de almacén.
+     *
+     * @return Closure
+     */
     public static function transfer(): Closure
     {
         return function ($fromCodalmacen, $toCodalmacen, $doc) {
@@ -39,6 +44,11 @@ class BusinessDocumentLine
         };
     }
 
+    /**
+     * Encola la reconstrucción del producto cuando el core actualiza el stock de la línea.
+     *
+     * @return Closure
+     */
     protected function updateStock(): Closure
     {
         return function ($doc) {

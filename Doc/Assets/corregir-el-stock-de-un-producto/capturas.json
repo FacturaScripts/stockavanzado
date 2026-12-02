@@ -1,0 +1,71 @@
+{
+  "base_url": "https://fs.localhost/",
+  "login": true,
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "scale": 1
+  },
+  "redact": {
+    "replace": {
+      "E-4171": "Almacén Central",
+      "Tranferencias": "Transferencias"
+    },
+    "keep": [
+      "ALG2",
+      "MF Pruebas",
+      "Almacén MF Pruebas"
+    ]
+  },
+  "hide": [
+    "select[name=\"idempresa\"]",
+    ".toast"
+  ],
+  "output_dir": "Doc/Assets/corregir-el-stock-de-un-producto",
+  "captures": [
+    {
+      "name": "01-boton-nueva-cantidad",
+      "url": "EditProducto?code=1&activetab=EditStock",
+      "highlight": [
+        {
+          "target": "text=Nueva cantidad",
+          "label": "1"
+        }
+      ],
+      "clip": [
+        "#EditStock-tab",
+        "text=Guardar"
+      ]
+    },
+    {
+      "name": "02-nueva-cantidad-y-motivo",
+      "url": "EditProducto?code=1&activetab=EditStock",
+      "steps": [
+        {
+          "click": "text=Nueva cantidad"
+        },
+        {
+          "wait": 700
+        }
+      ],
+      "highlight": [
+        {
+          "target": "input[name=\"mov-quantity\"]",
+          "label": "2"
+        },
+        {
+          "target": "input[name=\"mov-description\"]",
+          "label": "3"
+        },
+        {
+          "target": ".modal.show >> text=Aceptar",
+          "label": "4"
+        }
+      ],
+      "clip": [
+        ".modal.show .modal-content"
+      ],
+      "margin": 24
+    }
+  ]
+}

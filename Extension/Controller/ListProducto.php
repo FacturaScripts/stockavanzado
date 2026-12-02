@@ -35,6 +35,11 @@ use FacturaScripts\Dinamic\Model\WorkEvent;
  */
 class ListProducto
 {
+    /**
+     * Añade el botón de reconstruir stock (solo con debug activo) a la pestaña de stock.
+     *
+     * @return Closure
+     */
     protected function createViews(): Closure
     {
         return function () {
@@ -50,6 +55,11 @@ class ListProducto
         };
     }
 
+    /**
+     * Lanza la reconstrucción de stock cuando la acción es rebuild-stock.
+     *
+     * @return Closure
+     */
     protected function execAfterAction(): Closure
     {
         return function ($action) {
@@ -59,6 +69,11 @@ class ListProducto
         };
     }
 
+    /**
+     * Reconstruye el stock producto a producto respetando los filtros activos, redirigiendo hasta terminar.
+     *
+     * @return Closure
+     */
     protected function rebuildStockAction(): Closure
     {
         return function () {

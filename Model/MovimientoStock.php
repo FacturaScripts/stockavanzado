@@ -72,6 +72,11 @@ class MovimientoStock extends ModelClass
     /** @var array */
     private static $docUrlCache = [];
 
+    /**
+     * Valores por defecto: cantidad y saldo a cero, fecha y hora actuales.
+     *
+     * @return void
+     */
     public function clear(): void
     {
         parent::clear();
@@ -81,6 +86,11 @@ class MovimientoStock extends ModelClass
         $this->hora = Tools::hour();
     }
 
+    /**
+     * Devuelve la variante de la referencia.
+     *
+     * @return Variante
+     */
     public function getVariant(): Variante
     {
         $variant = new Variante();
@@ -88,6 +98,11 @@ class MovimientoStock extends ModelClass
         return $variant;
     }
 
+    /**
+     * Devuelve el producto del movimiento.
+     *
+     * @return Producto
+     */
     public function getProduct(): Producto
     {
         $product = new Producto();
@@ -95,6 +110,11 @@ class MovimientoStock extends ModelClass
         return $product;
     }
 
+    /**
+     * Carga las tablas de las que depende antes de crear la de movimientos.
+     *
+     * @return string
+     */
     public function install(): string
     {
         // dependencias
@@ -104,11 +124,21 @@ class MovimientoStock extends ModelClass
         return parent::install();
     }
 
+    /**
+     * Nombre de la tabla.
+     *
+     * @return string
+     */
     public static function tableName(): string
     {
         return 'stocks_movimientos';
     }
 
+    /**
+     * Sanea el texto del documento.
+     *
+     * @return bool
+     */
     public function test(): bool
     {
         $this->documento = Tools::noHtml($this->documento);
@@ -116,6 +146,13 @@ class MovimientoStock extends ModelClass
         return parent::test();
     }
 
+    /**
+     * URL del documento que origina el movimiento (con caché); si no existe, la del producto.
+     *
+     * @param string $type tipo de URL.
+     * @param string $list listado de retorno.
+     * @return string
+     */
     public function url(string $type = 'auto', string $list = 'List'): string
     {
         $modelClass = '\\FacturaScripts\\Dinamic\\Model\\' . $this->docmodel;

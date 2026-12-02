@@ -29,6 +29,11 @@ use FacturaScripts\Core\Where;
  */
 class ReportProducto
 {
+    /**
+     * Añade al informe de productos la pestaña de movimientos.
+     *
+     * @return Closure
+     */
     protected function createViews(): Closure
     {
         return function () {
@@ -36,6 +41,11 @@ class ReportProducto
         };
     }
 
+    /**
+     * Pestaña con la suma de movimientos por producto y filtros de periodo, tipo, cantidad y conteos.
+     *
+     * @return Closure
+     */
     protected function createViewsMovements(): Closure
     {
         return function ($viewName = 'ListMovimientoProducto') {

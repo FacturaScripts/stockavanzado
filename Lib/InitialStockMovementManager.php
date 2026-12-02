@@ -38,6 +38,14 @@ class InitialStockMovementManager
     /** @var int|null */
     protected static $idproducto = null;
 
+    /**
+     * Crea un conteo inicial por almacén con el stock de las referencias que no tienen movimientos.
+     *
+     * @param int|null $idproducto limita a un producto, o null para todos.
+     * @param array $messages mensajes de salida.
+     * @param bool $cron si es true no se muestran los mensajes en el log.
+     * @return void
+     */
     public static function initial(?int $idproducto = null, array &$messages = [], bool $cron = false): void
     {
         static::$idproducto = $idproducto;
@@ -80,6 +88,12 @@ class InitialStockMovementManager
         }
     }
 
+    /**
+     * Devuelve los stocks distintos de cero de un almacén cuya referencia no tiene movimientos.
+     *
+     * @param string $codalmacen almacén a consultar.
+     * @return array
+     */
     protected static function getStocks(string $codalmacen): array
     {
         $sql = "SELECT *"
@@ -103,6 +117,11 @@ class InitialStockMovementManager
         return self::db()->select($sql);
     }
 
+    /**
+     * Devuelve la conexión a la base de datos, creándola la primera vez.
+     *
+     * @return DataBase
+     */
     protected static function db(): DataBase
     {
         if (null === static::$db) {
