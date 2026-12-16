@@ -25,6 +25,7 @@ use FacturaScripts\Core\Kernel;
 use FacturaScripts\Core\Model\Role;
 use FacturaScripts\Core\Model\RoleAccess;
 use FacturaScripts\Core\Template\InitClass;
+use FacturaScripts\Core\Tools;
 use FacturaScripts\Core\Where;
 use FacturaScripts\Core\WorkQueue;
 use FacturaScripts\Dinamic\Lib\StockMinMaxManager;
@@ -97,7 +98,9 @@ class Init extends InitClass
      */
     public function update(): void
     {
+        // antes de comprobar las tablas, o no se podrían crear sus claves foráneas
         $this->unlinkUsers();
+        $this->deleteOrphanLines();
 
         new MovimientoStock();
         new ConteoStock();
@@ -214,15 +217,49 @@ class Init extends InitClass
     }
 
     /**
-     * Quita el nick de conteos y transferencias cuyo usuario ya no existe.
+     * Elimina las líneas de conteos y transferencias, y los movimientos, de productos o variantes
+     * que ya no existen. Es lo que habrían hecho sus claves foráneas (ON DELETE CASCADE), pero una
+     * instalación antigua puede no tenerlas, y con estos registros no se pueden crear.
+     *
+     * @return void
+     */
+    private function deleteOrphanLines(): void
+    {
+        $parents = ['referencia' => 'variantes', 'idproducto' => 'productos'];
+        $tables = ['stocks_lineasconteos', 'stocks_lineastransferencias', 'stocks_movimientos'];
+        foreach ($tables as $table) {
+            if (false === $this->db()->tableExists($table)) {
+                continue;
+            }
+
+            $columns = array_keys($this->db()->getColumns($table));
+            foreach ($parents as $column => $parent) {
+                if (false === in_array($column, $columns, true) || false === $this->db()->tableExists($parent)) {
+                    continue;
+                }
+
+                $sqlWhere = ' where ' . $column . ' is not null'
+                    . ' and ' . $column . ' not in (select ' . $column . ' from ' . $parent . ')';
+                $count = $this->db()->select('select count(*) as total from ' . $table . $sqlWhere);
+                $total = (int)($count[0]['total'] ?? 0);
+                if ($total > 0 && $this->db()->exec('delete from ' . $table . $sqlWhere)) {
+                    Tools::log()->warning('StockAvanzado: eliminados ' . $total . ' registros de ' . $table
+                        . ' cuyo valor de ' . $column . ' ya no existe en ' . $parent);
+                }
+            }
+        }
+    }
+
+    /**
+     * Quita el nick de conteos, transferencias y sus líneas cuando el usuario ya no existe.
      *
      * @return void
      */
     private function unlinkUsers(): void
     {
-        $tables = ['stocks_conteos', 'stocks_lineasconteos', 'stocks_transferencias'];
+        $tables = ['stocks_conteos', 'stocks_lineasconteos', 'stocks_transferencias', 'stocks_lineastransferencias'];
         foreach ($tables as $table) {
-            if (false === $this->db()->tableExists($table)) {
+            if (false === $this->db()->tableExists($table) || false === $this->db()->tableExists('users')) {
                 continue;
             }
 
