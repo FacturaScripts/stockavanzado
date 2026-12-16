@@ -2,6 +2,7 @@
 
 <link rel="stylesheet" href="{{ asset('node_modules/jquery-ui-dist/jquery-ui.min.css') }}"/>
 <script src="{{ asset('node_modules/jquery-ui-dist/jquery-ui.min.js') }}"></script>
+<script src="{{ asset('Dinamic/Assets/JS/WidgetAutocomplete.js') }}"></script>
 
 <div class="card shadow mb-3">
     <div class="card-body ps-3 pt-3 pe-3 pb-0">
@@ -116,7 +117,7 @@
             }
         });
 
-        $("#addLineReferencia").autocomplete({
+        const productSearch = $("#addLineReferencia").autocomplete({
             source: function (request, response) {
                 $.ajax({
                     method: "POST",
@@ -124,29 +125,41 @@
                     data: {ajax: true, action: 'autocomplete-product', term: request.term},
                     dataType: "json",
                     success: function (results) {
-                        let values = [];
                         results.list.forEach(function (element) {
-                            if (element.key === null || element.key === element.value) {
-                                values.push(element);
-                            } else {
-                                values.push({key: element.key, value: element.key + " | " + element.value});
+                            // texto para los core anteriores a 2026.85, que no pintan las dos columnas
+                            if (element.key !== null && element.key !== element.value) {
+                                element.label = element.key + " | " + element.value;
                             }
                         });
-                        response(values);
+                        response(results.list);
                     },
                     error: function (msg) {
                         alert(msg.status + " " + msg.responseText);
                     }
                 });
             },
+            focus: function (event, ui) {
+                // al recorrer la lista, en el campo se muestra la referencia
+                if (ui.item.key !== null) {
+                    $(this).val(ui.item.key);
+                }
+                return false;
+            },
             select: function (event, ui) {
                 if (ui.item.key !== null) {
-                    const value = ui.item.value.split(" | ");
-                    $('#addLineReferencia').val(value[0]);
+                    $(this).val(ui.item.key);
                     addLine();
                 }
+                return false;
             }
-        });
+        }).autocomplete("instance");
+
+        // la referencia por un lado y la descripción por otro, como en los documentos del core
+        if (productSearch && typeof widgetAutocompleteRenderItem === "function") {
+            productSearch._renderItem = function (ul, item) {
+                return widgetAutocompleteRenderItem(ul, item, this.term, true);
+            };
+        }
 
         renderLines();
     });
