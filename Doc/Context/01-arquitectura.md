@@ -26,7 +26,7 @@ dependencias de otros plugins (`facturascripts.ini` no declara `require`; `compa
 correo y migra los datos de la versión 2017 (`transferenciasstock`).
 
 Qué toca del core: `Stock` (cantidad), `Variante`/`Producto` (`stockfis`), líneas y documentos de compra y venta
-(pipes `updateStock`, `transfer`, `saveUpdate`, `cloneLine`), `WorkQueue`, `WorkEvent`, `DocTransformation`, `Cron`,
+(pipes `updateStock`, `transfer`, `onDelete`, `saveUpdate`, `cloneLine`), `WorkQueue`, `WorkEvent`, `DocTransformation`, `Cron`,
 `EmailNotification`/`MailNotifier`, `Role`/`RoleAccess`, y las rutas de `ApiRoot`.
 
 ## Por qué

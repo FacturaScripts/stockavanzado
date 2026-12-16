@@ -6,8 +6,10 @@ líneas de documentos, transferencias completadas y conteos completados.
 ## Cómo es hoy
 
 1. Un cambio en un documento dispara una extensión que llama a `StockMovementManager::queueProductRebuild($idproducto)`:
-   - `Extension/Model/Base/BusinessDocumentLine.php`: `updateStock` (alta, cantidad o estado) y `transfer`
-     (cambio de almacén).
+   - `Extension/Model/Base/BusinessDocumentLine.php`: `updateStock` (alta, cantidad o estado), `transfer`
+     (cambio de almacén) y `onDelete` (eliminar una línea de albarán o de factura). El core no llama a
+     `updateStock` si la línea no movía stock, así que sin `onDelete` quedaba el movimiento de una factura
+     eliminada cuyo estado no actualiza stock (`8b7a4ed`).
    - `Extension/Model/Base/BusinessDocument.php`: `saveUpdate` solo si cambian `fecha` u `hora`.
    - `Extension/Lib/BusinessDocumentGenerator.php`: `cloneLine` (transformaciones entre documentos).
    - `ConteoStock::updateStock()/delete()` y `TransferenciaStock::transferStock()/delete()`.
@@ -26,6 +28,10 @@ líneas de documentos, transferencias completadas y conteos completados.
    - Albarán facturado: la línea del albarán conserva lo facturado y la factura solo aporta la diferencia (usa
      `DocTransformation`, solo albarán a factura del mismo tipo). Una factura que viene de albarán guarda su
      movimiento aunque sea 0.
+   - Esa compensación solo se aplica si la línea de la factura mueve stock en el sentido de su documento
+     (`childLineMovesStock()`): -1 en ventas, 1 en compras. Con estados de factura que no actualizan stock, el
+     albarán conserva su cantidad y la factura queda con un movimiento de 0; antes el albarán contaba el doble
+     (`dcd7cae`).
    - Varias líneas con la misma referencia en un documento se consolidan en un único movimiento.
 6. `StockRebuildManager::rebuild()` pone a cero stock, `stockfis` de variante y producto, y vuelve a calcular por
    almacén: cantidad = saldo del último movimiento (`getLastMovement`), más `pterecibir` y `reservada` leídos de

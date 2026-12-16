@@ -13,3 +13,16 @@
   worker; no lo borres sin avisar.
 - **Botones de reconstrucción.** Solo con `debug` activo; no se muestran si hay un evento pendiente del producto
   (`e95aa61`).
+- **Tablas dentro de una transacción.** El core no crea una tabla que falta si hay una transacción abierta
+  (`cant create table ... in transaction`); sin `debug` solo lo anota en el log y el modelo se queda sin campos, y
+  `save()` lanza `The model fields are not defined`. Ocurre en `change-stock` de `EditProducto` si falta
+  `stocks_conteos`. Las tablas las crea `Init::update()`: actualizar el plugin, o desactivarlo y activarlo, las
+  vuelve a comprobar.
+- **Registros huérfanos al actualizar.** `DbUpdater` lanza juntas todas las restricciones que faltan de una tabla:
+  si una clave foránea falla por registros huérfanos, falla la actualización entera. Por eso `Init::update()`
+  ejecuta `unlinkUsers()` y `deleteOrphanLines()` antes de instanciar los modelos: borra de las líneas de conteo,
+  las líneas de transferencia y los movimientos lo que apunta a variantes o productos que ya no existen, y lo
+  anota en el log (`0dce3df`).
+- **Estados que no mueven stock.** Una factura puede tener `actualizastock = 0` aunque venga de un albarán. No des
+  por hecho que el documento hijo mueve stock ni que el core avisará al borrarlo (ver
+  `03-movimientos-y-reconstruccion.md`).

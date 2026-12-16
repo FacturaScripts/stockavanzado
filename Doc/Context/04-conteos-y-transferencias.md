@@ -12,7 +12,8 @@ Dos documentos propios del plugin que se editan por ajax y se "ejecutan" para ca
   puede modificar. `delete()` de un conteo completado elimina sus líneas y encola rebuild con recálculo de stock.
 - **Transferencia** (`TransferenciaStock`): `transferStock()` comprueba stock suficiente en el origen, usa
   `Stock::transferTo()` del core y encola el rebuild. `delete()` de una transferencia completada deshace el traspaso.
-  Los almacenes deben ser distintos y de la misma empresa.
+  Los almacenes deben ser distintos y de la misma empresa, y los dos son obligatorios: `test()` rechaza la
+  transferencia sin almacén de origen o de destino con `warehouse-not-found` (`b7f80ad`).
 - Validaciones de fecha (`testDate()`): sin fechas futuras; en conteos, la fecha de fin no es anterior a la de inicio
   y el inicio no es anterior al último conteo completado del almacén; en transferencias, la fecha no es anterior al
   último conteo completado de origen o destino.
@@ -21,6 +22,9 @@ Dos documentos propios del plugin que se editan por ajax y se "ejecutan" para ca
 - Controladores `EditConteoStock` y `EditTransferenciaStock`: la tabla de líneas se carga por bloques con varias
   llamadas ajax (`29d59bb`) y las acciones ajax devuelven JSON (`addLine`, `deleteLine`, `updateLine`,
   `preloadProduct`, `autocomplete-product`, `renderLines`); además `update-stock` o `transfer-stock` y la exportación.
+- El buscador de referencia de las líneas pinta la referencia y la descripción por separado con
+  `widgetAutocompleteRenderItem()` del core 2026.85. `min_version` sigue en 2026.5: si la función no existe, se
+  muestra `referencia | descripción` (`9d342d4`).
 - Cambiar manualmente el stock desde `EditProducto` (`change-stock`) crea un conteo de una línea y lo completa
   (`cc53391`).
 - API: `POST /api/3/counting-execute` y `POST /api/3/transfer-execute` con el parámetro `code` ejecutan el conteo o la
