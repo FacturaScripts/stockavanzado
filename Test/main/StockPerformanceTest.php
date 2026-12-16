@@ -29,6 +29,7 @@ use FacturaScripts\Dinamic\Lib\StockRebuildManager;
 use FacturaScripts\Dinamic\Model\AlbaranProveedor;
 use FacturaScripts\Dinamic\Model\LogMessage;
 use FacturaScripts\Dinamic\Model\MovimientoStock;
+use FacturaScripts\Dinamic\Model\Producto;
 use FacturaScripts\Dinamic\Model\Stock;
 use FacturaScripts\Test\Traits\DefaultSettingsTrait;
 use FacturaScripts\Test\Traits\LogErrorsTrait;
@@ -162,7 +163,7 @@ final class StockPerformanceTest extends TestCase
         $numProducts = 50;
         $products = [];
         for ($num = 0; $num < $numProducts; $num++) {
-            $product = $this->getRandomProduct();
+            $product = $this->getUniqueProduct($num);
             $this->assertTrue($product->save());
             $products[] = $product;
 
@@ -266,7 +267,7 @@ final class StockPerformanceTest extends TestCase
         $products = [];
         $history = [];
         for ($num = 0; $num < $numProducts; $num++) {
-            $product = $this->getRandomProduct();
+            $product = $this->getUniqueProduct($num);
             $this->assertTrue($product->save());
             $products[] = $product;
             $history[$product->referencia] = mt_rand(200, 1000);
@@ -390,7 +391,7 @@ final class StockPerformanceTest extends TestCase
         $numProducts = 40;
         $products = [];
         for ($num = 0; $num < $numProducts; $num++) {
-            $product = $this->getRandomProduct();
+            $product = $this->getUniqueProduct($num);
             $this->assertTrue($product->save());
             $products[] = $product;
 
@@ -705,6 +706,19 @@ final class StockPerformanceTest extends TestCase
     /**
      * Ejecuta la cola de trabajos y devuelve el tiempo empleado, en segundos.
      */
+    /**
+     * Devuelve un producto aleatorio cuya referencia no se repite dentro del mismo test.
+     * getRandomProduct() elige entre 99.999 referencias: al crear 50 productos seguidos,
+     * de vez en cuando dos coinciden y el segundo no se puede guardar.
+     */
+    private function getUniqueProduct(int $num): Producto
+    {
+        $product = $this->getRandomProduct();
+        $product->referencia .= '-' . $num;
+
+        return $product;
+    }
+
     private function runWorkQueue(): float
     {
         $start = microtime(true);
