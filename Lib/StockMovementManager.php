@@ -59,6 +59,9 @@ class StockMovementManager
     /** @var array transformaciones de cada línea padre, indexadas por modelo|id e idlinea1 */
     private static $cacheTransAsParent = [];
 
+    /** @var array actualizastock de las líneas de factura hijas, indexado por modelo|idlinea */
+    private static $cacheChildLineStock = [];
+
     /** @var int|null */
     private static $idproducto = null;
 
@@ -391,12 +394,27 @@ class StockMovementManager
     }
 
     /**
+     * Indica si la línea de factura de una transformación mueve el stock en el sentido de su documento.
+     * Cuando el estado de la factura no actualiza stock, el movimiento sigue siendo sólo del albarán.
+     */
+    protected static function childLineMovesStock(DocTransformation $transformation): bool
+    {
+        $key = $transformation->model2 . '|' . $transformation->idlinea2;
+        if (false === array_key_exists($key, static::$cacheChildLineStock)) {
+            static::preloadChildLinesStock($transformation->model2, [$transformation->idlinea2]);
+        }
+
+        return static::$cacheChildLineStock[$key] === static::getTransformationStockMode($transformation);
+    }
+
+    /**
      * Vacía la caché de transformaciones.
      */
     protected static function clearCache(): void
     {
         static::$cacheTransAsChild = [];
         static::$cacheTransAsParent = [];
+        static::$cacheChildLineStock = [];
     }
 
     /**
@@ -521,13 +539,17 @@ class StockMovementManager
         // la línea de una factura que viene de un albarán sólo aporta la diferencia con lo facturado
         $transformation = static::getTransformationFromChildLine($doc, $line);
         if (null !== $transformation) {
-            return static::getCurrentBusinessDocumentLineQuantity($line) - static::getSignedTransformationQuantity($transformation);
+            // si la factura no mueve stock, el albarán no le ha cedido nada: no hay nada que compensar
+            static::$cacheChildLineStock[$transformation->model2 . '|' . $line->id()] = (int)$line->actualizastock;
+            return static::childLineMovesStock($transformation) ?
+                static::getCurrentBusinessDocumentLineQuantity($line) - static::getSignedTransformationQuantity($transformation) :
+                static::getCurrentBusinessDocumentLineQuantity($line);
         }
 
-        // la línea de un albarán conserva lo que ya se ha facturado desde ella
+        // la línea de un albarán conserva lo que ya se ha facturado desde ella, si la factura mueve el stock
         $quantity = static::getCurrentBusinessDocumentLineQuantity($line);
         foreach (static::getTransformationsAsParent($doc, $line) as $transformation) {
-            if (static::isSupportedStockTransformation($transformation)) {
+            if (static::isSupportedStockTransformation($transformation) && static::childLineMovesStock($transformation)) {
                 $quantity += static::getSignedTransformationQuantity($transformation);
             }
         }
@@ -844,9 +866,43 @@ class StockMovementManager
             Where::eq('model1', $docmodel),
             Where::in('iddoc1', $pending),
         ];
+        $childLines = [];
         foreach (DocTransformation::all($where2, ['id' => 'ASC'], 0, 0) as $transformation) {
             $key = $docmodel . '|' . $transformation->iddoc1;
             static::$cacheTransAsParent[$key][$transformation->idlinea1][] = $transformation;
+            if (static::isSupportedStockTransformation($transformation)) {
+                $childLines[$transformation->model2][] = $transformation->idlinea2;
+            }
+        }
+
+        // las líneas de factura hijas, con una consulta por modelo
+        foreach ($childLines as $model2 => $ids) {
+            static::preloadChildLinesStock($model2, $ids);
+        }
+    }
+
+    /**
+     * Carga con una consulta el actualizastock de las líneas de factura indicadas y lo deja en la caché.
+     * Las líneas que ya no existen quedan como null: no mueven stock.
+     */
+    protected static function preloadChildLinesStock(string $model2, array $ids): void
+    {
+        $pending = [];
+        foreach ($ids as $id) {
+            $key = $model2 . '|' . $id;
+            if (false === array_key_exists($key, static::$cacheChildLineStock)) {
+                static::$cacheChildLineStock[$key] = null;
+                $pending[] = $id;
+            }
+        }
+
+        $lineModel = $model2 === 'FacturaCliente' ? new LineaFacturaCliente() : new LineaFacturaProveedor();
+        if (empty($pending) || false === static::tableExists($lineModel::tableName())) {
+            return;
+        }
+
+        foreach ($lineModel->all([Where::in('idlinea', $pending)], [], 0, 0) as $childLine) {
+            static::$cacheChildLineStock[$model2 . '|' . $childLine->id()] = (int)$childLine->actualizastock;
         }
     }
 
