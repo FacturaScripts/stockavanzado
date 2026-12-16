@@ -30,6 +30,7 @@ use FacturaScripts\Dinamic\Lib\StockMovementManager;
 use FacturaScripts\Dinamic\Model\ConteoStock;
 use FacturaScripts\Dinamic\Model\EstadoDocumento;
 use FacturaScripts\Dinamic\Model\LineaAlbaranCliente;
+use FacturaScripts\Dinamic\Model\LineaAlbaranProveedor;
 use FacturaScripts\Dinamic\Model\MovimientoStock;
 use FacturaScripts\Dinamic\Model\Stock;
 use FacturaScripts\Test\Traits\DefaultSettingsTrait;
@@ -1070,13 +1071,110 @@ final class DeliveryNoteTest extends TestCase
         $this->assertEquals(0, $invoiceMovement->cantidad);
         $this->assertEquals(-8, $invoiceMovement->saldo);
 
-        // eliminamos
+        // al eliminar la factura no queda un movimiento de un documento que ya no existe
         $this->assertTrue($factura->delete());
+        $this->runWorkQueue();
+        $this->assertEquals(0, MovimientoStock::count($whereInvoice));
+        $this->assertTrue($deliveryMovement->loadWhere($whereDelivery));
+        $this->assertEquals(-8, $deliveryMovement->cantidad);
+
+        // eliminamos
         $this->assertTrue($albaran->reload());
         $this->assertTrue($albaran->delete());
         $this->assertTrue($noStockStatus->delete());
         $this->assertTrue($customer->delete());
         $this->assertTrue($customer->getDefaultAddress()->delete());
+        $this->assertTrue($product->delete());
+        $this->assertTrue($warehouse->delete());
+    }
+
+    public function testAlbaranProveedorInvoicedWithInvoiceStatusWithoutStock(): void
+    {
+        // creamos un almacén, un producto y un proveedor
+        $warehouse = $this->getRandomWarehouse();
+        $this->assertTrue($warehouse->save());
+        $product = $this->getRandomProduct();
+        $this->assertTrue($product->save());
+        $supplier = $this->getRandomSupplier();
+        $this->assertTrue($supplier->save());
+
+        // creamos un albarán de 8 unidades en ese almacén
+        $albaran = new AlbaranProveedor();
+        $this->assertTrue($albaran->setSubject($supplier));
+        $this->assertTrue($albaran->setWarehouse($warehouse->codalmacen));
+        $this->assertTrue($albaran->save());
+        $linea = $albaran->getNewProductLine($product->referencia);
+        $linea->cantidad = 8;
+        $linea->pvpunitario = 10;
+        $this->assertTrue($linea->save());
+
+        // facturamos el albarán
+        $invoiceStatusId = null;
+        foreach ($albaran->getAvailableStatus() as $status) {
+            if ('FacturaProveedor' === $status->generadoc) {
+                $invoiceStatusId = $status->idestado;
+                break;
+            }
+        }
+        $this->assertNotNull($invoiceStatusId);
+        $albaran->idestado = $invoiceStatusId;
+        $this->assertTrue($albaran->save());
+        $facturas = $albaran->childrenDocuments();
+        $this->assertCount(1, $facturas);
+        $factura = $facturas[0];
+
+        // pasamos la factura a un estado que no actualiza stock
+        $noStockStatus = new EstadoDocumento();
+        $noStockStatus->nombre = 'Sin stock test';
+        $noStockStatus->tipodoc = 'FacturaProveedor';
+        $noStockStatus->actualizastock = 0;
+        $noStockStatus->editable = true;
+        $this->assertTrue($noStockStatus->save());
+        $factura->idestado = $noStockStatus->idestado;
+        $this->assertTrue($factura->save());
+        $this->runWorkQueue();
+
+        // el albarán conserva su stock y su servido aunque esté facturado, como en instalaciones con estados personalizados
+        $db = new DataBase();
+        $sql = 'UPDATE ' . LineaAlbaranProveedor::tableName() . ' SET actualizastock = 1, servido = 0'
+            . ' WHERE idalbaran = ' . $db->var2str($albaran->id());
+        $this->assertTrue($db->exec($sql));
+        StockMovementManager::rebuild($product->idproducto);
+
+        // el albarán mueve sus 8 unidades, no el doble, y la factura no mueve nada
+        $whereRef = [
+            Where::eq('codalmacen', $warehouse->codalmacen),
+            Where::eq('referencia', $product->referencia)
+        ];
+        $whereInvoice = array_merge($whereRef, [
+            Where::eq('docid', $factura->id()),
+            Where::eq('docmodel', $factura->modelClassName())
+        ]);
+        $whereDelivery = array_merge($whereRef, [
+            Where::eq('docid', $albaran->id()),
+            Where::eq('docmodel', $albaran->modelClassName())
+        ]);
+        $deliveryMovement = new MovimientoStock();
+        $this->assertTrue($deliveryMovement->loadWhere($whereDelivery));
+        $this->assertEquals(8, $deliveryMovement->cantidad);
+        $invoiceMovement = new MovimientoStock();
+        $this->assertTrue($invoiceMovement->loadWhere($whereInvoice));
+        $this->assertEquals(0, $invoiceMovement->cantidad);
+        $this->assertEquals(8, $invoiceMovement->saldo);
+
+        // al eliminar la factura no queda un movimiento de un documento que ya no existe
+        $this->assertTrue($factura->delete());
+        $this->runWorkQueue();
+        $this->assertEquals(0, MovimientoStock::count($whereInvoice));
+        $this->assertTrue($deliveryMovement->loadWhere($whereDelivery));
+        $this->assertEquals(8, $deliveryMovement->cantidad);
+
+        // eliminamos
+        $this->assertTrue($albaran->reload());
+        $this->assertTrue($albaran->delete());
+        $this->assertTrue($noStockStatus->delete());
+        $this->assertTrue($supplier->delete());
+        $this->assertTrue($supplier->getDefaultAddress()->delete());
         $this->assertTrue($product->delete());
         $this->assertTrue($warehouse->delete());
     }

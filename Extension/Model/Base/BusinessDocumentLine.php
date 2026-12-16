@@ -28,6 +28,25 @@ use FacturaScripts\Dinamic\Lib\StockMovementManager;
 class BusinessDocumentLine
 {
     /**
+     * Encola la reconstrucción del producto al eliminar una línea de albarán o de factura.
+     * El core sólo avisa con updateStock() si la línea movía stock, así que sin esto quedaría
+     * el movimiento de una factura eliminada cuyo estado no actualiza stock.
+     *
+     * @return Closure
+     */
+    protected function onDelete(): Closure
+    {
+        return function () {
+            $models = ['LineaAlbaranCliente', 'LineaAlbaranProveedor', 'LineaFacturaCliente', 'LineaFacturaProveedor'];
+            if (empty($this->idproducto) || false === in_array($this->modelClassName(), $models, true)) {
+                return;
+            }
+
+            StockMovementManager::queueProductRebuild($this->idproducto);
+        };
+    }
+
+    /**
      * Encola la reconstrucción del producto cuando el documento cambia de almacén.
      *
      * @return Closure
