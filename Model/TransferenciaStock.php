@@ -277,6 +277,12 @@ class TransferenciaStock extends ModelClass
     {
         $this->observaciones = Tools::noHtml($this->observaciones);
 
+        // sin los dos almacenes no hay transferencia posible
+        if (empty($this->codalmacenorigen) || empty($this->codalmacendestino)) {
+            Tools::log()->warning('warehouse-not-found');
+            return false;
+        }
+
         if ($this->codalmacenorigen == $this->codalmacendestino) {
             Tools::log()->warning('warehouse-cant-be-same');
             return false;
@@ -399,7 +405,7 @@ class TransferenciaStock extends ModelClass
     {
         $warehouse = new Almacen;
         $warehouse->load($codalmacen);
-        return $warehouse->idempresa;
+        return (int)$warehouse->idempresa;
     }
 
     /**

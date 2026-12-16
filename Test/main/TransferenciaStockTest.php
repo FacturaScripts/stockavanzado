@@ -977,6 +977,28 @@ final class TransferenciaStockTest extends TestCase
         $this->assertTrue($warehouse->delete());
     }
 
+    public function testCantTransferWithoutWarehouse(): void
+    {
+        // creamos un almacén
+        $warehouse = $this->getRandomWarehouse();
+        $this->assertTrue($warehouse->save());
+
+        // sin almacén de destino no se puede guardar, y no debe lanzar un error de tipos
+        $transferencia = new TransferenciaStock();
+        $transferencia->codalmacenorigen = $warehouse->codalmacen;
+        $transferencia->codalmacendestino = null;
+        $this->assertFalse($transferencia->save());
+
+        // sin almacén de origen tampoco
+        $transferencia2 = new TransferenciaStock();
+        $transferencia2->codalmacenorigen = null;
+        $transferencia2->codalmacendestino = $warehouse->codalmacen;
+        $this->assertFalse($transferencia2->save());
+
+        // eliminamos
+        $this->assertTrue($warehouse->delete());
+    }
+
     public function testCantTransferWithoutStock(): void
     {
         // creamos un almacén
