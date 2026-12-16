@@ -243,8 +243,12 @@ class Init extends InitClass
                 $count = $this->db()->select('select count(*) as total from ' . $table . $sqlWhere);
                 $total = (int)($count[0]['total'] ?? 0);
                 if ($total > 0 && $this->db()->exec('delete from ' . $table . $sqlWhere)) {
-                    Tools::log()->warning('StockAvanzado: eliminados ' . $total . ' registros de ' . $table
-                        . ' cuyo valor de ' . $column . ' ya no existe en ' . $parent);
+                    Tools::log()->warning('orphan-records-deleted', [
+                        '%total%' => $total,
+                        '%table%' => $table,
+                        '%column%' => $column,
+                        '%parent%' => $parent,
+                    ]);
                 }
             }
         }
