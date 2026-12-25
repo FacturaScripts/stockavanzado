@@ -252,6 +252,16 @@
             "keywords": "mod, StockMovementModInterface, addMod, queueProductRebuild, movimientos de stock, rebuild, extender stockavanzado",
             "visibility": true,
             "idpublication": 5180
+        },
+        "modificar-el-stock-reservado-y-pendiente-de-recibir-desde-otro-plugin.md": {
+            "title": "Modificar el stock reservado y pendiente de recibir desde otro plugin",
+            "title_short": "Stock reservado desde otro plugin",
+            "permalink": "modificar-el-stock-reservado-y-pendiente-de-recibir-desde-otro-plugin",
+            "ordernum": 30,
+            "icon": "fa-solid fa-code",
+            "color": "dark",
+            "keywords": "mod, StockRebuildModInterface, addMod, getReservada, getPterecibir, stock reservado, pendiente de recibir, extender stockavanzado",
+            "visibility": true
         }
     }
 }

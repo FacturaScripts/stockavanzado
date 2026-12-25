@@ -32,8 +32,9 @@ Qué toca del core: `Stock` (cantidad), `Variante`/`Producto` (`stockfis`), lín
 ## Por qué
 
 Los motivos de cada pieza grande están en las decisiones y en `07-evolucion.md`. No hay `Mod/` propio: el plugin
-ofrece el contrato `StockMovementModInterface` pero no registra ninguno (`060e07e` indica que los plugins conocidos
-solo usan `addMod()`).
+ofrece los contratos `StockMovementModInterface` (movimientos) y `StockRebuildModInterface` (reservado y pendiente de
+recibir, ver [0006](Decisiones/0006-mods-del-calculo-de-stock.md)), pero no registra ninguno (`060e07e` indica que los
+plugins conocidos solo usan `addMod()`).
 
 ## Al cambiarlo
 

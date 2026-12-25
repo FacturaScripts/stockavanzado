@@ -35,7 +35,9 @@ líneas de documentos, transferencias completadas y conteos completados.
    - Varias líneas con la misma referencia en un documento se consolidan en un único movimiento.
 6. `StockRebuildManager::rebuild()` pone a cero stock, `stockfis` de variante y producto, y vuelve a calcular por
    almacén: cantidad = saldo del último movimiento (`getLastMovement`), más `pterecibir` y `reservada` leídos de
-   pedidos, albaranes y facturas (`actualizastock` = 2 y -2). `rebuildReference()` hace solo una referencia (la usa
+   pedidos, albaranes y facturas (`actualizastock` = 2 y -2). A ambos se suma lo que devuelvan los
+   mods registrados con `StockRebuildManager::addMod()` (ver
+   [0006](Decisiones/0006-mods-del-calculo-de-stock.md)). `rebuildReference()` hace solo una referencia (la usa
    el conteo al completarse).
 7. Reconstrucción global: el cron `movements-rebuild` encola `StockAvanzado.rebuildAllStockMovements`; el worker
    `RebuildAllStockMovements` procesa páginas de 100 productos con actividad y encola la siguiente.
@@ -57,7 +59,7 @@ con redirecciones.
 
 - El evento `Model.Producto.updateStockMovements` se mantiene como alias del worker de rebuild por compatibilidad
   (`1ff9066`).
-- Las clases de mods se registran con `StockMovementManager::addMod()`; sus movimientos van sin saldo y el rebuild
-  recalcula todos los saldos del producto al final.
+- Las clases de mods de movimientos se registran con `StockMovementManager::addMod()`; sus movimientos van sin saldo y
+  el rebuild recalcula todos los saldos del producto al final.
 - Los tests `StockMovement*`, `StockRebuildTest` y `StockPerformanceTest` cubren los casos (albarán a factura,
   mismas fecha y hora, mods, colas).

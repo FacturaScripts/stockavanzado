@@ -77,6 +77,7 @@ El método encola el evento `Model.Producto.rebuildStockMovements` y lo procesa 
 
 ## Ver también
 
+- [Modificar el stock reservado y pendiente de recibir desde otro plugin](modificar-el-stock-reservado-y-pendiente-de-recibir-desde-otro-plugin.md)
 - [API: ejecutar conteos y transferencias de stock](api-ejecutar-conteos-y-transferencias-de-stock.md)
 - [Cómo reconstruir los movimientos de stock](../User/reconstruir-movimientos-de-stock.md)
 - [Cómo ver los movimientos de stock de un producto](../User/ver-movimientos-de-stock-de-un-producto.md)

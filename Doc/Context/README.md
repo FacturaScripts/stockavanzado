@@ -24,3 +24,4 @@ en el mismo trabajo que cambia el código.
 - [`0003-renombrar-join-stockvariante.md`](Decisiones/0003-renombrar-join-stockvariante.md): por qué `StockVariante` sustituye a `StockProducto`.
 - [`0004-stock-valorado-historico.md`](Decisiones/0004-stock-valorado-historico.md): por qué el stock valorado se guarda por días.
 - [`0005-varios-conteos-abiertos.md`](Decisiones/0005-varios-conteos-abiertos.md): por qué se permiten varios conteos abiertos por almacén.
+- [`0006-mods-del-calculo-de-stock.md`](Decisiones/0006-mods-del-calculo-de-stock.md): cómo suman otros plugins stock reservado y pendiente de recibir.

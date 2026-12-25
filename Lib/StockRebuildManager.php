@@ -27,6 +27,8 @@ use FacturaScripts\Core\Where;
 use FacturaScripts\Dinamic\Lib\StockMovementManager;
 use FacturaScripts\Dinamic\Model\Stock;
 use FacturaScripts\Dinamic\Model\Variante;
+use FacturaScripts\Plugins\StockAvanzado\Contract\StockRebuildModInterface;
+use Throwable;
 
 /**
  * Está clase sirve para recalcular el stock de todos los productos
@@ -40,6 +42,20 @@ class StockRebuildManager
 
     /** @var int|null */
     protected static $idproducto = null;
+
+    /** @var StockRebuildModInterface[] */
+    private static $mods = [];
+
+    /**
+     * Registra un mod de otro plugin que añade cantidades reservadas o pendientes de recibir al recalcular el stock.
+     *
+     * @param StockRebuildModInterface $mod mod a registrar.
+     * @return void
+     */
+    public static function addMod(StockRebuildModInterface $mod): void
+    {
+        static::$mods[] = $mod;
+    }
 
     /**
      * Recalcula el stock (cantidad, pendiente de recibir y reservado) desde los movimientos y las líneas pendientes.
@@ -59,42 +75,51 @@ class StockRebuildManager
         self::setIdProducto($idproducto);
 
         $newTransaction = false === static::db()->inTransaction() && static::db()->beginTransaction();
-        static::clear();
+        try {
+            static::clear();
 
-        foreach (Almacenes::all() as $war) {
-            foreach (static::calculateStockData($war->codalmacen) as $data) {
-                $stock = new Stock();
-                $where = [
-                    Where::eq('codalmacen', $data['codalmacen']),
-                    Where::eq('referencia', $data['referencia'])
-                ];
-                if ($stock->loadWhere($where)) {
-                    // el stock ya existe
-                    $stock->loadFromData($data);
-                } else {
-                    // si la referencia ya no existe (renombrada o eliminada), la omitimos
-                    $variante = new Variante();
-                    if (false === $variante->loadWhereEq('referencia', $data['referencia'])) {
-                        Tools::log()->warning('stock-rebuild-reference-not-found', [
-                            '%referencia%' => $data['referencia'],
-                            '%codalmacen%' => $data['codalmacen']
-                        ]);
-                        continue;
+            foreach (Almacenes::all() as $war) {
+                foreach (static::calculateStockData($war->codalmacen) as $data) {
+                    $stock = new Stock();
+                    $where = [
+                        Where::eq('codalmacen', $data['codalmacen']),
+                        Where::eq('referencia', $data['referencia'])
+                    ];
+                    if ($stock->loadWhere($where)) {
+                        // el stock ya existe
+                        $stock->loadFromData($data);
+                    } else {
+                        // si la referencia ya no existe (renombrada o eliminada), la omitimos
+                        $variante = new Variante();
+                        if (false === $variante->loadWhereEq('referencia', $data['referencia'])) {
+                            Tools::log()->warning('stock-rebuild-reference-not-found', [
+                                '%referencia%' => $data['referencia'],
+                                '%codalmacen%' => $data['codalmacen']
+                            ]);
+                            continue;
+                        }
+
+                        // creamos un nuevo stock
+                        $stock = new Stock($data);
+                        $stock->idproducto = $variante->idproducto;
                     }
 
-                    // creamos un nuevo stock
-                    $stock = new Stock($data);
-                    $stock->idproducto = $variante->idproducto;
-                }
-
-                if (false === $stock->save()) {
-                    $messages[] = 'error-saving-stock';
-                    if ($newTransaction) {
-                        static::db()->rollBack();
+                    if (false === $stock->save()) {
+                        $messages[] = 'error-saving-stock';
+                        if ($newTransaction) {
+                            static::db()->rollBack();
+                        }
+                        return;
                     }
-                    return;
                 }
             }
+        } catch (Throwable $th) {
+            // si falla un mod de otro plugin, no dejamos el stock a cero
+            if ($newTransaction && static::db()->inTransaction()) {
+                static::db()->rollback();
+            }
+            self::setIdProducto(null);
+            throw $th;
         }
 
         if ($newTransaction) {
@@ -239,7 +264,7 @@ class StockRebuildManager
 
     /**
      * Calcula las cantidades pendientes de recibir para un almacén
-     * para cada tipo de documento de proveedor.
+     * para cada tipo de documento de proveedor y para los mods de otros plugins.
      *
      * @param array $stockData
      * @param string $codalmacen
@@ -251,11 +276,14 @@ class StockRebuildManager
         static::applyPteRecibirFromTable($stockData, $codalmacen, 'pedidosprov', 'idpedido');
         static::applyPteRecibirFromTable($stockData, $codalmacen, 'albaranesprov', 'idalbaran');
         static::applyPteRecibirFromTable($stockData, $codalmacen, 'facturasprov', 'idfactura');
+        foreach (static::$mods as $mod) {
+            static::applyFromMod($stockData, $codalmacen, 'pterecibir', $mod->getPterecibir($codalmacen, static::$idproducto));
+        }
     }
 
     /**
      * Calcula las cantidades reservadas para un almacén
-     * para cada tipo de documento de cliente.
+     * para cada tipo de documento de cliente y para los mods de otros plugins.
      *
      * @param array $stockData
      * @param string $codalmacen
@@ -267,6 +295,9 @@ class StockRebuildManager
         static::applyReservadaFromTable($stockData, $codalmacen, 'pedidoscli', 'idpedido');
         static::applyReservadaFromTable($stockData, $codalmacen, 'albaranescli', 'idalbaran');
         static::applyReservadaFromTable($stockData, $codalmacen, 'facturascli', 'idfactura');
+        foreach (static::$mods as $mod) {
+            static::applyFromMod($stockData, $codalmacen, 'reservada', $mod->getReservada($codalmacen, static::$idproducto));
+        }
     }
 
     /**
@@ -313,6 +344,54 @@ class StockRebuildManager
             }
 
             $stockData[$ref]['pterecibir'] += (float)$row['pte'];
+        }
+    }
+
+    /**
+     * Suma a un campo del stock las cantidades de un mod de otro plugin. Solo se aceptan referencias de productos que
+     * controlan stock y, si se recalcula un único producto, solo las suyas: con cualquier otra referencia
+     * pondríamos a cero el stock de un producto que no se está recalculando.
+     *
+     * @param array $stockData
+     * @param string $codalmacen
+     * @param string $field pterecibir o reservada.
+     * @param array $quantities cantidades del mod, indexadas por referencia.
+     * @return void
+     * @throws KernelException
+     */
+    private static function applyFromMod(array &$stockData, string $codalmacen, string $field, array $quantities): void
+    {
+        if (empty($quantities)) {
+            return;
+        }
+
+        // PHP convierte en enteros las claves numéricas de los arrays
+        $refs = array_map(fn($ref) => static::db()->var2str((string)$ref), array_keys($quantities));
+        $sql = "SELECT v.referencia FROM variantes v"
+            . " JOIN productos p ON p.idproducto = v.idproducto"
+            . " WHERE p.nostock = " . static::db()->var2str(false)
+            . " AND v.referencia IN (" . implode(',', $refs) . ")";
+        if (null !== static::$idproducto) {
+            $sql .= " AND v.idproducto = " . static::db()->var2str(static::$idproducto);
+        }
+
+        foreach (static::db()->select($sql) as $row) {
+            $ref = trim($row['referencia']);
+            if (!isset($quantities[$ref])) {
+                continue;
+            }
+
+            if (!isset($stockData[$ref])) {
+                $stockData[$ref] = [
+                    'cantidad' => 0,
+                    'codalmacen' => $codalmacen,
+                    'pterecibir' => 0,
+                    'referencia' => $ref,
+                    'reservada' => 0,
+                ];
+            }
+
+            $stockData[$ref][$field] += (float)$quantities[$ref];
         }
     }
 
