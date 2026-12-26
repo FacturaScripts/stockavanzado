@@ -1,4 +1,4 @@
-El plugin calcula el stock **reservado** de cada producto a partir de los pedidos, albaranes y facturas de cliente, y el stock **pendiente de recibir** a partir de los de proveedor. Si tu plugin reserva stock o espera recibirlo por otra vía (por ejemplo, con los pedidos de una tienda online o las órdenes de producción), puedes sumar tus cantidades a ese cálculo con un **mod**.
+El plugin calcula el stock **reservado** de cada producto a partir de los pedidos, albaranes y facturas de cliente, y el stock **pendiente de recibir** a partir de los de proveedor. Si tu plugin reserva stock o espera recibirlo por otra vía (por ejemplo, con los pedidos de una tienda online o las órdenes de producción), puedes sumar tus cantidades a ese cálculo con un **mod**. Necesitas la versión 5 o superior de **StockAvanzado**.
 
 ⚠️ No sumes directamente en los campos `reservada` o `pterecibir` del modelo `Stock`: cada vez que se recalcula el stock, esos campos se ponen a cero y se vuelven a calcular, así que tu cantidad se perdería.
 

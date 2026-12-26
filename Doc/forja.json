@@ -245,7 +245,7 @@
         "generar-movimientos-de-stock-desde-otro-plugin.md": {
             "title": "Generar movimientos de stock propios desde otro plugin",
             "title_short": "Movimientos de stock desde otro plugin",
-            "permalink": "generar-movimientos-de-stock-desde-otro-plugin",
+            "permalink": "generar-movimientos-de-stock-propios-desde-otro-plugin",
             "ordernum": 20,
             "icon": "fa-solid fa-code",
             "color": "dark",
@@ -261,7 +261,8 @@
             "icon": "fa-solid fa-code",
             "color": "dark",
             "keywords": "mod, StockRebuildModInterface, addMod, getReservada, getPterecibir, stock reservado, pendiente de recibir, extender stockavanzado",
-            "visibility": true
+            "visibility": true,
+            "idpublication": 5440
         }
     }
 }

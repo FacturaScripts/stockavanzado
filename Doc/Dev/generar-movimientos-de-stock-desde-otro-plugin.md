@@ -71,7 +71,7 @@ Si tu plugin modifica datos que afectan a los movimientos (por ejemplo, líneas 
 StockMovementManager::queueProductRebuild($idproducto);
 ```
 
-El método encola el evento `Model.Producto.rebuildStockMovements` y lo procesa el worker en segundo plano, así que no bloquea la petición. Los eventos repetidos del mismo producto se descartan. Con `queueProductRebuild($idproducto, true)` el worker recalcula además la cantidad de stock del producto aunque la opción **Reconstruir stock tras los movimientos** esté desactivada.
+El método encola el evento `Model.Producto.rebuildStockMovements` y lo procesa el worker en segundo plano, así que no bloquea la petición. Los eventos repetidos del mismo producto se descartan. Con `queueProductRebuild($idproducto, true)` el worker recalcula además el stock del producto (cantidad, reservado y pendiente de recibir) aunque la opción **Reconstruir stock tras los movimientos** esté desactivada.
 
 ⚠️ Dentro de un guardado de documentos, encola la reconstrucción con `queueProductRebuild()` en lugar de llamar a `rebuild()`: es lo que hace el propio plugin con los documentos, las transferencias y los conteos.
 

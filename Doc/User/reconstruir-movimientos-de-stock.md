@@ -30,19 +30,19 @@ El proceso trabaja en segundo plano mediante la cola de trabajos: recorre los pr
 Si solo necesitas cuadrar un producto, no hace falta reconstruir toda la instalación. Cuando el programa está en **modo depuración** y entras como **administrador**, la pestaña **Movimientos** de la ficha del producto muestra dos botones:
 
 - **Reconstruir movimientos** (1): regenera los movimientos de ese producto. La página se recarga sola hasta que termina. Si el producto aún tiene una reconstrucción pendiente, por ejemplo porque acabas de guardar un documento, el programa te pide que esperes a que termine.
-- **Reconstruir stock** (2): recalcula la cantidad de stock del producto a partir de sus movimientos.
+- **Reconstruir stock** (2): recalcula la cantidad de stock del producto a partir de sus movimientos. También recalcula el stock **reservado** y el **pendiente de recibir**, con los documentos pendientes y con lo que añadan otros plugins compatibles.
 
 ![Pestaña Movimientos de un producto con los botones Reconstruir movimientos y Reconstruir stock marcados](../Assets/reconstruir-movimientos-de-stock/02-botones-reconstruir.png)
 
 Si no ves estos botones, es porque el modo depuración está desactivado o no has entrado como administrador.
 
-En el listado de productos (**menú Almacén** → **Productos**, pestaña **Stock**) también hay un botón **Reconstruir stock** con el modo depuración activo: recalcula la cantidad de stock de los productos que muestra el listado, uno a uno, respetando los filtros que hayas aplicado.
+En el listado de productos (**menú Almacén** → **Productos**, pestaña **Stock**) también hay un botón **Reconstruir stock** con el modo depuración activo: hace el mismo recálculo en los productos que muestra el listado, uno a uno, respetando los filtros que hayas aplicado.
 
 ## ⚙️ Recalcular también la cantidad de stock
 
 En la mayoría de los casos la cantidad de stock real es correcta y el descuadre está solo en el histórico, así que **reconstruir los movimientos es suficiente**: regenera el histórico sin tocar la cantidad de stock.
 
-Si tu cantidad de stock también está mal, puedes activar la casilla **Reconstruir stock tras los movimientos**, en el **menú Administrador** → **Panel de control**, pestaña **Por defecto**, apartado **Productos**. Con ella activa, cada vez que se regeneran los movimientos de un producto se sustituye su cantidad de stock por el saldo calculado.
+Si tu cantidad de stock también está mal, puedes activar la casilla **Reconstruir stock tras los movimientos**, en el **menú Administrador** → **Panel de control**, pestaña **Por defecto**, apartado **Productos**. Con ella activa, cada vez que se regeneran los movimientos de un producto se sustituye su cantidad de stock por el saldo calculado y se recalculan el stock reservado y el pendiente de recibir.
 
 ![Casilla Reconstruir stock tras los movimientos en el apartado Productos del panel de control](../Assets/reconstruir-movimientos-de-stock/03-ajuste-reconstruir-stock.png)
 

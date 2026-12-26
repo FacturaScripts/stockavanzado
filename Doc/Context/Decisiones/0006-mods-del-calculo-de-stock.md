@@ -27,5 +27,7 @@ facturan. Sumar en la tabla `stocks` desde fuera se perdía en el siguiente rec�
 
 - El plugin no sabe cuándo cambian las cantidades de un mod: cada plugin debe llamar a
   `StockMovementManager::queueProductRebuild($idproducto, true)`.
+- El contrato existe desde la versión 5. La 4.91 que citan algunos commits no llegó a publicarse.
+- Shopeame 2.6 es el primer plugin que lo usa (`Mod/StockReservationMod.php`) y solo aporta stock reservado.
 - Evitar la doble cuenta cuando una reserva se convierte en documento es responsabilidad del mod.
 - Lo cubren los tests `testMod*` de `StockRebuildTest`.

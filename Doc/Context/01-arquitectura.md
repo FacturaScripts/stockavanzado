@@ -18,7 +18,7 @@ dependencias de otros plugins (`facturascripts.ini` no declara `require`; `compa
 | Lógica | `Lib/StockMovementManager.php`, `StockRebuildManager.php`, `InitialStockMovementManager.php`, `StockValueManager.php`, `StockMinMaxManager.php` | Ver `03-movimientos-y-reconstruccion.md` y `05-cron-workers-api.md` |
 | Workers | `Worker/RebuildStockMovements.php`, `RebuildAllStockMovements.php` | Reconstrucción en segundo plano |
 | Cron | `Cron.php`, `CronJob/*.php` | Mantenimiento periódico |
-| Contrato para mods | `Contract/StockMovementModInterface.php` | Otros plugins generan movimientos propios (`StockMovementManager::addMod()`) |
+| Contratos para mods | `Contract/StockMovementModInterface.php`, `StockRebuildModInterface.php` | Otros plugins generan movimientos propios (`StockMovementManager::addMod()`) o suman stock reservado y pendiente de recibir (`StockRebuildManager::addMod()`) |
 | Tablas | `Table/*.xml`, `Extension/Table/stocks.xml` | Estructura; la extensión añade `sa_notification_min/max` a `stocks` |
 | Vistas | `XMLView/*.xml`, `View/Edit*StockLines.html.twig`, `Extension/XMLView/*`, `Assets/JS/EditProductoButtons.js` | Listados, líneas de conteo/transferencia, ajuste `stock_rebuild` |
 

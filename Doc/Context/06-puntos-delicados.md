@@ -11,6 +11,9 @@
   índices). No reintroduzcas consultas por línea o por documento.
 - **Compatibilidad.** Los tests de CSVimport y los eventos antiguos `updateStockMovements` dependen del alias de
   worker; no lo borres sin avisar.
+- **Contratos de mods.** Los implementan otros plugins (Shopeame 2.6 usa `StockRebuildModInterface`): añadir un método o
+  cambiar una firma provoca un error fatal en ellos. Para ampliarlos, crea un contrato nuevo (ver
+  [0006](Decisiones/0006-mods-del-calculo-de-stock.md)).
 - **Botones de reconstrucción.** Solo con `debug` activo; no se muestran si hay un evento pendiente del producto
   (`e95aa61`).
 - **Tablas dentro de una transacción.** El core no crea una tabla que falta si hay una transacción abierta
